@@ -1,0 +1,238 @@
+{
+  "project_info": {
+    "name": "Anthony Nweke Personal Brand Website",
+    "handle": "anthonyslav1",
+    "creator_brand": "Anthony TheStartupGuide",
+    "role": "COO @ OriginTrace · Nigerian Computer Engineer & Blockchain Builder",
+    "theme": "Dark, Technical, High-Impact Web3 Executive",
+    "target_audience": "Global Web3 Founders, Government Delegations, Agri-Tech Investors, Developers, Tech Ecosystem Builders"
+  },
+  "design_archetype": {
+    "archetype": "Architectural Cyber-Executive / Modern Web3 Brutalist",
+    "vibe": "Command-center precision, high-visibility tactical dark aesthetic, crisp glowing emerald accents, obsidian depth, authoritative typography.",
+    "surface_strategy": {
+      "base": "Deep Obsidian Tinted Dark (#090A0F)",
+      "cards": "Dark Charcoal Surface (#12141D) with 1px border (#1F2433) and subtle inner glow",
+      "glass": "backdrop-blur-xl bg-[#090A0F]/80 border border-white/10",
+      "tracing_beam": "Glowing Emerald (#10B981) active border accent for highlighted cards"
+    }
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Outfit, Clash Display, sans-serif",
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white",
+      "h3_card": "text-xl sm:text-2xl font-semibold text-slate-100",
+      "h4_sub": "text-lg font-medium text-slate-200"
+    },
+    "body": {
+      "font_family": "Inter, DM Sans, sans-serif",
+      "size": "text-base text-slate-400 leading-relaxed font-normal"
+    },
+    "mono_stats": {
+      "font_family": "JetBrains Mono, Fira Code, monospace",
+      "badge": "font-mono text-xs uppercase tracking-[0.2em] text-emerald-400 bg-emerald-950/50 border border-emerald-800/50 px-3 py-1 rounded-full",
+      "stats_number": "font-mono text-3xl sm:text-4xl lg:text-5xl font-extrabold text-emerald-400"
+    }
+  },
+  "color_palette": {
+    "background_main": "#090A0F",
+    "background_secondary": "#0E1017",
+    "card_background": "#12141D",
+    "card_border": "#1F2433",
+    "primary_accent": "#10B981",
+    "primary_accent_hover": "#34D399",
+    "secondary_accent": "#06B6D4",
+    "highlight_gold": "#F59E0B",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "text_muted": "#64748B",
+    "badge_bg": "rgba(16, 185, 129, 0.1)",
+    "glow_shadow": "0 0 25px rgba(16, 185, 129, 0.15)"
+  },
+  "layout_and_spacing": {
+    "header_height": "h-20",
+    "container_padding": "px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto",
+    "section_spacing": "py-20 lg:py-28",
+    "grid_gap": "gap-6 lg:gap-8",
+    "border_radius": "rounded-xl lg:rounded-2xl"
+  },
+  "sections_breakdown": {
+    "navigation": {
+      "style": "Fixed floating crystal header with backdrop blur, brand logo 'ANTHONY NWEKE' with emerald dot, desktop links (About, Career, OriginTrace, Projects, Educator, Ecosystem, Contact), right CTA 'Get in Touch'",
+      "test_ids": {
+        "nav_bar": "main-navigation-bar",
+        "brand_logo": "nav-brand-logo",
+        "link_about": "nav-link-about",
+        "link_career": "nav-link-career",
+        "link_origintrace": "nav-link-origintrace",
+        "link_projects": "nav-link-projects",
+        "link_brand": "nav-link-brand",
+        "link_speaking": "nav-link-speaking",
+        "link_contact": "nav-link-contact",
+        "cta_button": "nav-cta-contact-button"
+      }
+    },
+    "hero": {
+      "elements": [
+        "Live status pill: '🟢 COO @ OriginTrace · Building Agri-Trust Web3 Infrastructure'",
+        "Main Headline: Anthony Nweke (aka 'Anthony TheStartupGuide')",
+        "Sub-headline: Computer Engineer & 5+ Year Blockchain Operator in Nigeria",
+        "Tagline: Bridging decentralized trust, agricultural compliance, and high-concurrency systems across Emerging Markets.",
+        "Primary CTAs: 'Explore OriginTrace Venture' & 'View GitHub Repos'",
+        "Social Links Row: X (anthonyslav1), GitHub, LinkedIn, Farcaster with hover tooltips",
+        "Interactive Tech Badge Cloud: Solidity, Rust, Go, Python, React, PostgreSQL, Smart Contracts, Agri-Traceability"
+      ],
+      "test_ids": {
+        "hero_section": "hero-section",
+        "status_badge": "hero-status-badge",
+        "title": "hero-title-name",
+        "subtitle": "hero-subtitle-role",
+        "cta_primary": "hero-cta-primary",
+        "cta_secondary": "hero-cta-secondary",
+        "social_x": "hero-social-x-link",
+        "social_github": "hero-social-github-link",
+        "social_linkedin": "hero-social-linkedin-link",
+        "social_farcaster": "hero-social-farcaster-link"
+      }
+    },
+    "about_and_stats": {
+      "elements": [
+        "Bio Story Card: Computer engineer, blockchain consultant & startup operator.",
+        "Metric Counters Grid: 5+ Years Experience | 38+ Repos Built | $100k Trading Systems Built | 32k+ Concurrent Users Supported",
+        "Core Philosophy: 'Architecture is trust executed at scale.'"
+      ],
+      "test_ids": {
+        "about_section": "about-section",
+        "bio_card": "about-bio-card",
+        "stat_exp": "stat-metric-years-experience",
+        "stat_repos": "stat-metric-repos-count",
+        "stat_trading": "stat-metric-trading-volume",
+        "stat_users": "stat-metric-concurrent-users"
+      }
+    },
+    "career_timeline": {
+      "elements": [
+        "Vertical Timeline with active node connectors & company badges",
+        "1. OriginTrace (COO, 2023 - Present) — Agri-traceability, EUDR/export compliance, blockchain verification for African agricultural exports.",
+        "2. Esusu Inc (Senior Blockchain Engineer / Consultant) — Decentralized credit identity & financial inclusion systems.",
+        "3. Nanocodes (Lead Software Engineer) — Scalable web applications, high-concurrency microservices, fintech infrastructure.",
+        "4. RETHINK TECH (Tech Operator & Fullstack Developer) — Developer community building, Web3 advisory, client systems."
+      ],
+      "test_ids": {
+        "timeline_section": "career-timeline-section",
+        "role_origintrace": "career-role-origintrace",
+        "role_esusu": "career-role-esusu",
+        "role_nanocodes": "career-role-nanocodes",
+        "role_rethink": "career-role-rethink"
+      }
+    },
+    "origintrace_spotlight": {
+      "elements": [
+        "Dedicated Venture Showcase Banner with Emerald Gradient Glow & High-Res Supply Chain Visual",
+        "Problem: Global export compliance (EUDR) requires verifiable farm-to-port traceability.",
+        "Solution: OriginTrace's blockchain-backed compliance ledger ensuring African produce meets international standards.",
+        "Highlights: GITEX Global Delegation engagement & Ministry of Agriculture partnerships in Nigeria."
+      ],
+      "test_ids": {
+        "origintrace_section": "origintrace-spotlight-section",
+        "gitex_badge": "origintrace-gitex-badge",
+        "solution_card": "origintrace-solution-card",
+        "govt_card": "origintrace-government-engagement-card"
+      }
+    },
+    "projects": {
+      "elements": [
+        "Top GitHub Repos Card Grid (38+ repositories highlight)",
+        "Cards featuring tech stack, star count, forks, and direct GitHub links",
+        "Project 1: agri-trace-contracts (Solidity/Hardhat - Supply chain provenance on L2)",
+        "Project 2: trading-engine-go (Go - Ultra-low latency $100k volume trading matcher)",
+        "Project 3: sub-second-indexer (Rust/Substrate - High-throughput Web3 event listener)",
+        "Project 4: esusu-credit-vault (Solidity/React - Peer-to-peer ROSCA protocol)"
+      ],
+      "test_ids": {
+        "projects_section": "github-projects-section",
+        "project_card_1": "project-card-agri-trace-contracts",
+        "project_card_2": "project-card-trading-engine-go",
+        "project_card_3": "project-card-sub-second-indexer",
+        "project_card_4": "project-card-esusu-credit-vault"
+      }
+    },
+    "thestartupguide_brand": {
+      "elements": [
+        "Creator & Educator Identity section ('TheStartupGuide')",
+        "Mission: Educating 10,000+ African builders on Web3 architecture, startup execution, and tokenomics.",
+        "Content Pillars: Tech Tutorials, Operator Insights, Web3 Masterclasses, Code Walkthroughs."
+      ],
+      "test_ids": {
+        "startupguide_section": "startupguide-brand-section",
+        "creator_card": "startupguide-creator-card"
+      }
+    },
+    "speaking_and_ecosystem": {
+      "elements": [
+        "Keynote & Panel Appearances timeline grid",
+        "GITEX AI Nigeria — Speaker on Blockchain & Government AI Infrastructure",
+        "Founder Dojo Imo State — Ecosystem Mentor & Tech Keynote",
+        "Federal Ministry Engagement — Advisory on Agricultural Digital Compliance"
+      ],
+      "test_ids": {
+        "speaking_section": "speaking-ecosystem-section",
+        "speaker_card_gitex": "speaking-card-gitex",
+        "speaker_card_dojo": "speaking-card-founder-dojo",
+        "speaker_card_ministry": "speaking-card-ministry"
+      }
+    },
+    "contact": {
+      "elements": [
+        "Interactive Form saving inquiries to FastAPI backend database",
+        "Fields: Name, Email, Subject/Role, Message, Budget/Interest Dropdown",
+        "Instant validation with Zod/react-hook-form, Sonner toast notification on success, loading state during request",
+        "Direct email & location info (Lagos/Abuja, Nigeria · Global Remote)"
+      ],
+      "test_ids": {
+        "contact_section": "contact-section",
+        "form": "contact-form",
+        "input_name": "contact-input-name",
+        "input_email": "contact-input-email",
+        "input_subject": "contact-input-subject",
+        "input_message": "contact-input-message",
+        "submit_button": "contact-submit-button"
+      }
+    },
+    "footer": {
+      "elements": [
+        "Dark Executive Footer with large watermarked logo 'ANTHONY NWEKE'",
+        "Social Icons with handles: X (@anthonyslav1), GitHub, LinkedIn, Farcaster",
+        "Quick Jump Navigation",
+        "Copyright notice & Nigerian Web3 Builder badge"
+      ],
+      "test_ids": {
+        "footer_section": "main-footer-section",
+        "footer_x_link": "footer-social-x",
+        "footer_github_link": "footer-social-github",
+        "footer_linkedin_link": "footer-social-linkedin",
+        "footer_farcaster_link": "footer-social-farcaster"
+      }
+    }
+  },
+  "image_urls": {
+    "builder_portrait": "https://images.unsplash.com/photo-1622124549569-734d5a66859d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwzfHx0ZWNoJTIwZXhlY3V0aXZlJTIwZGFyayUyMHBvcnRyYWl0JTIwYmxvY2tjaGFpbiUyMGJ1aWxkZXJ8ZW58MHx8fHwxNzg5ODkyMzU5fDA&ixlib=rb-4.1.0&q=85",
+    "origintrace_agri_bg": "https://images.unsplash.com/photo-1627920769541-daa658ed6b59?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxhZ3JpY3VsdHVyZSUyMHRlY2hub2xvZ3klMjBzdXBwbHklMjBjaGFpbiUyMGV4cG9ydCUyMGNvbXBsaWFuY2V8ZW58MHx8fHwxNzg5ODkyMzU5fDA&ixlib=rb-4.1.0&q=85",
+    "speaking_stage": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHx0ZWNoJTIwY29uZmVyZW5jZSUyMHNwZWFraW5nJTIwcGFuZWwlMjBldmVudCUyMHByZXNlbnRlcnxlbnwwfHx8fDE3ODk4OTIzNjh8MA&ixlib=rb-4.1.0&q=85",
+    "panel_discussion": "https://images.pexels.com/photos/8344905/pexels-photo-8344905.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "interactive_states_and_motion": {
+    "framer_motion_usage": "Animate-in viewport scroll triggers for section cards using opacity and translateY",
+    "hover_effects": "Card lift (-translate-y-1.5), border glow change from slate-800 to emerald-500/50, subtle radial ambient glow",
+    "stat_counter_animation": "Count up effect when scrolling into view for stats (5+ yrs, 38 repos, $100k, 32k users)",
+    "toasts": "Sonner toast popup on successful contact form submission: 'Message Sent! Anthony will get back to you shortly.'"
+  },
+  "instructions_to_main_agent": [
+    "Build a single-page responsive layout with smooth anchor scrolling for all nav sections.",
+    "Maintain high-contrast dark palette with deep obsidian (#090A0F) and crisp emerald (#10B981) highlights.",
+    "Use Framer Motion for scroll entrance animations and hover states.",
+    "Implement the contact form using axios POST to backend endpoint /api/contact, and trigger Sonner toast on success.",
+    "Ensure every interactive element has the exact data-testid specified in guidelines."
+  ]
+}

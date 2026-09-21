@@ -1,16 +1,16 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Github, Linkedin, ArrowRight } from "lucide-react";
+import { Github, Linkedin, ArrowUpRight } from "lucide-react";
 import { SOCIALS } from "@/data/content";
 import { Portrait } from "@/components/portfolio/Portrait";
 
-const XIcon = ({ size = 18 }) => (
+const XIcon = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
   </svg>
 );
 
-const FarcasterIcon = ({ size = 18 }) => (
+const FarcasterIcon = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
     <path d="M5.16 3h13.68v3.14h1.02v5.66h-1.6v9.2h-3.94v-9.2h-4.64V21H5.74v-9.2H4.14V6.14h1.02V3zm2.05 2.05v1.04H6.19v3.66h1.6v9.2h.84v-9.2h6.72v9.2h.84v-9.2h1.6V6.09h-1.02V5.05H7.21z" />
   </svg>
@@ -19,16 +19,16 @@ const FarcasterIcon = ({ size = 18 }) => (
 const TECH = ["Solidity", "TypeScript", "Python", "Java", "Kotlin", "React", "Smart Contracts", "Agri-Traceability"];
 
 const SOCIAL_LINKS = [
-  { id: "hero-social-x-link", href: SOCIALS.x, label: "X", icon: <XIcon /> },
-  { id: "hero-social-github-link", href: SOCIALS.github, label: "GitHub", icon: <Github size={18} /> },
-  { id: "hero-social-linkedin-link", href: SOCIALS.linkedin, label: "LinkedIn", icon: <Linkedin size={18} /> },
-  { id: "hero-social-farcaster-link", href: SOCIALS.farcaster, label: "Farcaster", icon: <FarcasterIcon /> },
+  { id: "social-x", href: SOCIALS.x, label: "X", icon: <XIcon /> },
+  { id: "social-github", href: SOCIALS.github, label: "GitHub", icon: <Github size={16} /> },
+  { id: "social-linkedin", href: SOCIALS.linkedin, label: "LinkedIn", icon: <Linkedin size={16} /> },
+  { id: "social-farcaster", href: SOCIALS.farcaster, label: "Farcaster", icon: <FarcasterIcon /> },
 ];
 
 const EASE = [0.22, 1, 0.36, 1];
 
-const MaskedLine = ({ children, delay = 0, className = "" }) => (
-  <span className={`block overflow-hidden ${className}`}>
+const MaskedLine = ({ children, delay = 0 }) => (
+  <span className="block overflow-hidden">
     <motion.span
       className="block will-change-transform"
       initial={{ y: "115%" }}
@@ -51,12 +51,16 @@ const FadeUp = ({ children, delay = 0, className = "" }) => (
   </motion.div>
 );
 
+const CornerTick = ({ className }) => (
+  <span className={`absolute font-mono2 text-sm text-[#83867D] select-none ${className}`}>+</span>
+);
+
 const PortraitCard = () => {
   const ref = useRef(null);
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(my, [0, 1], [7, -7]), { stiffness: 140, damping: 18 });
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-7, 7]), { stiffness: 140, damping: 18 });
+  const rotateX = useSpring(useTransform(my, [0, 1], [5, -5]), { stiffness: 140, damping: 18 });
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-5, 5]), { stiffness: 140, damping: 18 });
 
   const onMove = (e) => {
     const r = ref.current.getBoundingClientRect();
@@ -81,22 +85,29 @@ const PortraitCard = () => {
         transition={{ duration: 0.4, delay: 0.5 }}
         className="relative"
       >
-        <div className="absolute -inset-5 rounded-[2.5rem] bg-emerald-500/15 blur-3xl" />
-        <div className="relative overflow-hidden rounded-[2rem] border border-emerald-500/30">
+        <CornerTick className="-top-5 -left-5" />
+        <CornerTick className="-top-5 -right-5" />
+        <CornerTick className="-bottom-5 -left-5" />
+        <CornerTick className="-bottom-5 -right-5" />
+        <div className="bg-[#FAF8F5] border border-neutral-900/85 p-3">
+          <div className="flex items-center justify-between mb-3 px-1">
+            <span className="font-mono2 text-[10px] uppercase tracking-[0.25em] text-[#83867D]">Field Portrait</span>
+            <span className="font-mono2 text-[10px] uppercase tracking-[0.25em] text-[#D95232]">Nº 001</span>
+          </div>
           <motion.div
+            className="overflow-hidden"
             initial={{ clipPath: "inset(100% 0 0 0)" }}
             animate={{ clipPath: "inset(0% 0 0 0)" }}
             transition={{ duration: 1.1, delay: 0.55, ease: EASE }}
           >
             <Portrait
               imgClassName="w-full aspect-[4/5] object-cover object-top"
-              fallbackClassName="w-full aspect-[4/5] bg-emerald-500/10 flex items-center justify-center font-display font-extrabold text-6xl text-emerald-400"
+              fallbackClassName="w-full aspect-[4/5] bg-[#EFECE3] flex items-center justify-center font-display text-7xl text-[#D95232]"
             />
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090A0F]/80 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between" style={{ transform: "translateZ(40px)" }}>
-            <span className="font-mono2 text-[11px] uppercase tracking-widest text-emerald-300">Anthony Nweke</span>
-            <span className="font-mono2 text-[11px] uppercase tracking-widest text-slate-400">COO @ OriginTrace</span>
+          <div className="flex items-center justify-between mt-3 px-1">
+            <span className="font-mono2 text-[10px] uppercase tracking-[0.25em] text-[#52544E]">Enugu, NG</span>
+            <span className="font-mono2 text-[10px] uppercase tracking-[0.25em] text-[#83867D]">06.52°N / 07.51°E</span>
           </div>
         </div>
       </motion.div>
@@ -106,48 +117,47 @@ const PortraitCard = () => {
 
 export const Hero = () => {
   return (
-    <section id="top" data-testid="hero-section" className="relative grid-texture pt-36 pb-24 lg:pt-44 lg:pb-32 overflow-hidden">
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-emerald-500/10 blur-[140px] pointer-events-none" />
-      <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto relative">
-        <div className="grid lg:grid-cols-[1fr_340px] gap-12 items-center">
-          <div>
+    <section id="top" data-testid="hero-section" className="relative pt-32 pb-20 lg:pt-44 lg:pb-28 border-b border-neutral-900/10 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-7">
             <FadeUp delay={0.1}>
-              <span data-testid="hero-status-badge" className="eyebrow-badge">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                COO @ OriginTrace · Building Agri-Trust Web3 Infrastructure
+              <span data-testid="hero-status-badge" className="stamp">
+                <span className="w-1.5 h-1.5 bg-[#D95232] animate-pulse" />
+                Dispatch Nº 001 — Enugu, Nigeria
               </span>
             </FadeUp>
-            <h1 data-testid="hero-title-name" className="font-display mt-8 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] max-w-3xl">
-              <MaskedLine delay={0.25}>Anthony Nweke</MaskedLine>
-              <MaskedLine delay={0.42} className="mt-3 text-2xl sm:text-3xl lg:text-4xl text-slate-400 font-semibold">
-                <span>aka <span className="text-emerald-400">"Anthony TheStartupGuide"</span></span>
+            <h1 data-testid="hero-title-name" className="font-display mt-8 text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[0.95] text-[#111210]">
+              <MaskedLine delay={0.25}>Computer Engineer.</MaskedLine>
+              <MaskedLine delay={0.4}>Blockchain Architect.</MaskedLine>
+              <MaskedLine delay={0.55}>
+                <em className="text-[#D95232]">COO at OriginTrace.</em>
               </MaskedLine>
             </h1>
-            <FadeUp delay={0.65}>
-              <p data-testid="hero-subtitle-role" className="mt-6 text-base md:text-lg text-slate-400 leading-relaxed max-w-2xl">
-                Computer engineer and 5+ year blockchain operator from Enugu, Nigeria — bridging decentralized trust,
-                agricultural compliance, and high-concurrency systems across emerging markets.
+            <FadeUp delay={0.75}>
+              <p data-testid="hero-subtitle-role" className="mt-8 text-lg sm:text-xl font-light text-[#52544E] leading-relaxed max-w-xl">
+                Building sovereign agritech compliance infrastructure and high-concurrency trading systems across
+                emerging markets — and writing the field notes as <span className="font-normal text-[#111210]">Anthony TheStartupGuide</span>.
               </p>
             </FadeUp>
-            <FadeUp delay={0.8} className="mt-10 flex flex-wrap items-center gap-4">
+            <FadeUp delay={0.9} className="mt-10 flex flex-wrap items-center gap-4">
               <a
-                data-testid="hero-cta-primary"
+                data-testid="hero-cta-explore"
                 href="#origintrace"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-emerald-500 text-[#090A0F] font-semibold text-sm hover:bg-emerald-400 transition-colors"
+                className="group inline-flex items-center gap-2 px-7 py-4 bg-[#D95232] text-white font-mono2 text-xs uppercase tracking-[0.2em] hover:bg-[#C24224] transition-colors"
               >
-                Explore OriginTrace Venture <ArrowRight size={16} />
+                Explore Ventures
+                <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <a
-                data-testid="hero-cta-secondary"
-                href={SOCIALS.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#1F2433] text-slate-200 font-semibold text-sm hover:border-emerald-500/50 hover:text-emerald-400 transition-colors"
+                data-testid="hero-cta-journal"
+                href="#journal"
+                className="group inline-flex items-center gap-2 px-7 py-4 border border-neutral-900/40 text-[#111210] font-mono2 text-xs uppercase tracking-[0.2em] hover:border-neutral-900 hover:bg-neutral-900/5 transition-colors"
               >
-                <Github size={16} /> View GitHub Repos
+                Read Field Journal
               </a>
             </FadeUp>
-            <FadeUp delay={0.92} className="mt-8 flex items-center gap-4">
+            <FadeUp delay={1.0} className="mt-10 flex items-center gap-3">
               {SOCIAL_LINKS.map((s) => (
                 <a
                   key={s.id}
@@ -156,21 +166,23 @@ export const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={s.label}
-                  className="w-10 h-10 rounded-full border border-[#1F2433] flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 transition-colors"
+                  className="w-11 h-11 border border-neutral-900/20 flex items-center justify-center text-[#52544E] hover:text-[#D95232] hover:border-[#D95232] transition-colors"
                 >
                   {s.icon}
                 </a>
               ))}
             </FadeUp>
-            <FadeUp delay={1.05} className="mt-12 flex flex-wrap gap-2.5 max-w-2xl">
+            <FadeUp delay={1.1} className="mt-12 flex flex-wrap gap-2 max-w-xl">
               {TECH.map((t) => (
-                <span key={t} className="font-mono2 text-xs text-slate-400 bg-[#12141D] border border-[#1F2433] px-3 py-1.5 rounded-full">
+                <span key={t} className="font-mono2 text-[10px] uppercase tracking-[0.15em] text-[#52544E] border border-neutral-900/15 px-2.5 py-1.5">
                   {t}
                 </span>
               ))}
             </FadeUp>
           </div>
-          <PortraitCard />
+          <div className="lg:col-span-5">
+            <PortraitCard />
+          </div>
         </div>
       </div>
     </section>

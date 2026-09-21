@@ -1,238 +1,229 @@
 {
   "project_info": {
-    "name": "Anthony Nweke Personal Brand Website",
-    "handle": "anthonyslav1",
-    "creator_brand": "Anthony TheStartupGuide",
-    "role": "COO @ OriginTrace · Nigerian Computer Engineer & Blockchain Builder",
-    "theme": "Dark, Technical, High-Impact Web3 Executive",
-    "target_audience": "Global Web3 Founders, Government Delegations, Agri-Tech Investors, Developers, Tech Ecosystem Builders"
+    "name": "Anthony Nweke (TheStartupGuide) Redesign",
+    "version": "2.0.0-Editorial-Dispatch",
+    "target": "Personal Brand Portfolio & Sovereign Field Notebook",
+    "designer_identity": "E1 - The Anti-AI Designer",
+    "theme_archetype": "ARCHETYPE 1: ORGANIC & EDITORIAL DISPATCH (Swiss Precision meets African Agritech)",
+    "feedback_addressed": "User rejected previous dark template (#090A0F + emerald #10B981) as generic AI slop. New design replaces dark tech gradients with an award-winning tactile editorial dispatch identity: warm alabaster paper canvas, deep ink charcoal type, terracota soil accents, rigid 1px hairlines, and stamped typography."
   },
-  "design_archetype": {
-    "archetype": "Architectural Cyber-Executive / Modern Web3 Brutalist",
-    "vibe": "Command-center precision, high-visibility tactical dark aesthetic, crisp glowing emerald accents, obsidian depth, authoritative typography.",
-    "surface_strategy": {
-      "base": "Deep Obsidian Tinted Dark (#090A0F)",
-      "cards": "Dark Charcoal Surface (#12141D) with 1px border (#1F2433) and subtle inner glow",
-      "glass": "backdrop-blur-xl bg-[#090A0F]/80 border border-white/10",
-      "tracing_beam": "Glowing Emerald (#10B981) active border accent for highlighted cards"
+  "anti_patterns_to_kill": [
+    "Dark tech gradient overload (#090A0F background with neon green glows) - BANNED",
+    "Uniform rounded cards with generic drop shadows - BANNED",
+    "Centered-everything layout with identical 3-column equal boxes - BANNED",
+    "Generic Inter/Outfit sans-serif headers without personality - BANNED",
+    "Transparent dropdowns or headers with missing contrast filters - BANNED",
+    "Emoji icons (🤖🧠💡) used as fake visual decoration - BANNED"
+  ],
+  "color_system": {
+    "theme_mode": "Light Editorial (Warm Paper Base)",
+    "css_variables": {
+      "--bg-canvas": "#F5F2EB",
+      "--bg-surface": "#EFECE3",
+      "--bg-card": "#FAF8F5",
+      "--bg-card-hover": "#FFFFFF",
+      "--bg-dark-accent": "#141513",
+      "--text-primary": "#111210",
+      "--text-secondary": "#52544E",
+      "--text-muted": "#83867D",
+      "--text-inverse": "#F5F2EB",
+      "--border-subtle": "rgba(17, 18, 16, 0.12)",
+      "--border-strong": "rgba(17, 18, 16, 0.85)",
+      "--brand-terracotta": "#D95232",
+      "--brand-terracotta-hover": "#C24224",
+      "--brand-ochre": "#E29933",
+      "--brand-forest": "#1E3B2B",
+      "--selection-bg": "#D95232",
+      "--selection-text": "#FFFFFF"
+    },
+    "palette_roles": {
+      "primary_accent": "Terracotta Clay (#D95232) - reserved strictly for primary CTAs, active index markers, and field dispatch stamps",
+      "secondary_accent": "Sahara Ochre (#E29933) - sub-highlights, metric focus badges, and data accents",
+      "structural_lines": "Ink Hairlines (1px solid rgba(17,18,16,0.12) or 0.85) - Swiss grid borders replacing floating shadows",
+      "dark_anchor_sections": "Obsidian Dispatch Section (#141513 with #F5F2EB text) - used strategically for OriginTrace Venture Spotlight to create rhythmic contrast"
     }
   },
   "typography": {
-    "headings": {
-      "font_family": "Outfit, Clash Display, sans-serif",
-      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]",
-      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white",
-      "h3_card": "text-xl sm:text-2xl font-semibold text-slate-100",
-      "h4_sub": "text-lg font-medium text-slate-200"
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap",
+    "font_families": {
+      "display": "'Instrument Serif', Georgia, serif",
+      "sans": "'Plus Jakarta Sans', system-ui, sans-serif",
+      "mono": "'Space Mono', monospace"
     },
-    "body": {
-      "font_family": "Inter, DM Sans, sans-serif",
-      "size": "text-base text-slate-400 leading-relaxed font-normal"
-    },
-    "mono_stats": {
-      "font_family": "JetBrains Mono, Fira Code, monospace",
-      "badge": "font-mono text-xs uppercase tracking-[0.2em] text-emerald-400 bg-emerald-950/50 border border-emerald-800/50 px-3 py-1 rounded-full",
-      "stats_number": "font-mono text-3xl sm:text-4xl lg:text-5xl font-extrabold text-emerald-400"
+    "hierarchy": {
+      "h1_hero": "text-5xl sm:text-6xl lg:text-7xl font-normal tracking-tight leading-[0.95] font-serif",
+      "h2_section": "text-3xl sm:text-4xl lg:text-5xl font-serif tracking-tight leading-[1.05]",
+      "h3_card": "text-xl sm:text-2xl font-sans font-bold tracking-tight text-neutral-900",
+      "body_lg": "text-lg sm:text-xl font-sans font-light text-neutral-700 leading-relaxed",
+      "body_base": "text-base font-sans text-neutral-600 leading-relaxed",
+      "label_mono": "text-xs uppercase font-mono tracking-[0.2em] text-neutral-500 font-semibold",
+      "stamp_tag": "text-[11px] font-mono uppercase tracking-[0.25em] px-2.5 py-1 border border-neutral-900/20 bg-neutral-900/5"
     }
   },
-  "color_palette": {
-    "background_main": "#090A0F",
-    "background_secondary": "#0E1017",
-    "card_background": "#12141D",
-    "card_border": "#1F2433",
-    "primary_accent": "#10B981",
-    "primary_accent_hover": "#34D399",
-    "secondary_accent": "#06B6D4",
-    "highlight_gold": "#F59E0B",
-    "text_primary": "#F8FAFC",
-    "text_secondary": "#94A3B8",
-    "text_muted": "#64748B",
-    "badge_bg": "rgba(16, 185, 129, 0.1)",
-    "glow_shadow": "0 0 25px rgba(16, 185, 129, 0.15)"
+  "grid_and_layout": {
+    "container_max_width": "max-w-7xl mx-auto px-4 sm:px-8 lg:px-12",
+    "grid_strategy": "The Swiss Architectural Grid with 1px border dividers (no fuzzy cards, sharp 0px/4px corners)",
+    "section_spacing": "py-20 sm:py-28 lg:py-36 border-b border-neutral-900/10",
+    "asymmetry_rules": [
+      "Hero uses a 7:5 split - large typography and manifesto on left, high-contrast framed headshot on right with technical dispatches overlay",
+      "About section uses a 4:8 split - huge sticky index indicator '01 / MANIFESTO' on left, flowing narrative and big stat counters on right",
+      "Projects grid uses an irregular 8:4 / 4:8 alternating layout rather than standard 3x3 uniform boxes",
+      "OriginTrace spotlight breaks into a full-bleed dark field dispatch section with live agritech supply chain map aesthetic"
+    ]
   },
-  "layout_and_spacing": {
-    "header_height": "h-20",
-    "container_padding": "px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto",
-    "section_spacing": "py-20 lg:py-28",
-    "grid_gap": "gap-6 lg:gap-8",
-    "border_radius": "rounded-xl lg:rounded-2xl"
+  "motion_and_interactions": {
+    "lenis_scroll": "Smooth momentum scrolling enabled globally via Lenis (lerp: 0.08, duration: 1.2)",
+    "micro_interactions": {
+      "button_hover": "Fill lift with border inversion, micro-arrow slide (-translate-y-0.5 hover:translate-x-1)",
+      "card_hover": "Border darkens from 12% opacity to 85% opacity with subtle warm surface tint change",
+      "image_reveal": "Ken Burns subtle pan + mask clip reveal on scroll entering view",
+      "text_reveal": "Kinetic line reveal with staggered opacity for headings"
+    }
   },
-  "sections_breakdown": {
-    "navigation": {
-      "style": "Fixed floating crystal header with backdrop blur, brand logo 'ANTHONY NWEKE' with emerald dot, desktop links (About, Career, OriginTrace, Projects, Educator, Ecosystem, Contact), right CTA 'Get in Touch'",
-      "test_ids": {
-        "nav_bar": "main-navigation-bar",
-        "brand_logo": "nav-brand-logo",
-        "link_about": "nav-link-about",
-        "link_career": "nav-link-career",
-        "link_origintrace": "nav-link-origintrace",
-        "link_projects": "nav-link-projects",
-        "link_brand": "nav-link-brand",
-        "link_speaking": "nav-link-speaking",
-        "link_contact": "nav-link-contact",
-        "cta_button": "nav-cta-contact-button"
-      }
+  "components_spec": {
+    "navbar": {
+      "style": "Sticky top bar with glassmorphism backdrop (bg-[#F5F2EB]/85 backdrop-blur-md border-b border-neutral-900/10 z-50)",
+      "content": "Brand mark 'ANTHONY NWEKE' + Mono badge 'NGA // 06.52°N', navigation links with index numbers (01. About, 02. Venture, 03. Projects, 04. Journal, 05. Contact), and CTA 'INITIATE DISPATCH'",
+      "mobile": "Minimal slide-out drawer with high contrast full-screen editorial links"
     },
     "hero": {
-      "elements": [
-        "Live status pill: '🟢 COO @ OriginTrace · Building Agri-Trust Web3 Infrastructure'",
-        "Main Headline: Anthony Nweke (aka 'Anthony TheStartupGuide')",
-        "Sub-headline: Computer Engineer & 5+ Year Blockchain Operator in Nigeria",
-        "Tagline: Bridging decentralized trust, agricultural compliance, and high-concurrency systems across Emerging Markets.",
-        "Primary CTAs: 'Explore OriginTrace Venture' & 'View GitHub Repos'",
-        "Social Links Row: X (anthonyslav1), GitHub, LinkedIn, Farcaster with hover tooltips",
-        "Interactive Tech Badge Cloud: Solidity, Rust, Go, Python, React, PostgreSQL, Smart Contracts, Agri-Traceability"
-      ],
-      "test_ids": {
-        "hero_section": "hero-section",
-        "status_badge": "hero-status-badge",
-        "title": "hero-title-name",
-        "subtitle": "hero-subtitle-role",
-        "cta_primary": "hero-cta-primary",
-        "cta_secondary": "hero-cta-secondary",
-        "social_x": "hero-social-x-link",
-        "social_github": "hero-social-github-link",
-        "social_linkedin": "hero-social-linkedin-link",
-        "social_farcaster": "hero-social-farcaster-link"
-      }
+      "headline": "COMPUTER ENGINEER. BLOCKCHAIN ARCHITECT. COO AT ORIGINTRACE.",
+      "subheadline": "Building sovereign agritech compliance infrastructure & automated crypto trading systems across emerging markets.",
+      "photo_treatment": "Portrait /anthony.jpg displayed in an archival passport frame with field coordinate stamps, warm paper shadow, and interactive tilt effect",
+      "ctas": "Primary button 'Explore Ventures', Secondary button 'Read Field Journal', Direct social links (X/Twitter @anthonyslav1, GitHub, LinkedIn)"
     },
-    "about_and_stats": {
-      "elements": [
-        "Bio Story Card: Computer engineer, blockchain consultant & startup operator.",
-        "Metric Counters Grid: 5+ Years Experience | 38+ Repos Built | $100k Trading Systems Built | 32k+ Concurrent Users Supported",
-        "Core Philosophy: 'Architecture is trust executed at scale.'"
-      ],
-      "test_ids": {
-        "about_section": "about-section",
-        "bio_card": "about-bio-card",
-        "stat_exp": "stat-metric-years-experience",
-        "stat_repos": "stat-metric-repos-count",
-        "stat_trading": "stat-metric-trading-volume",
-        "stat_users": "stat-metric-concurrent-users"
-      }
+    "marquee": {
+      "style": "Low-contrast slow editorial ticker running between 1px hairlines",
+      "items": [
+        "AGRI-TRACEABILITY",
+        "BLOCKCHAIN BUILDER",
+        "AVALANCHE ECOSYSTEM",
+        "ORIGINTRACE COO",
+        "38 REPOSITORIES",
+        "THE STARTUP GUIDE",
+        "EXPORT COMPLIANCE",
+        "32K CONCURRENT USERS"
+      ]
+    },
+    "about": {
+      "manifesto": "Technology is only as powerful as the friction it removes. From high-frequency crypto execution to tracking agricultural supply chains across West Africa, I build software that bridges sovereign code with ground truth.",
+      "stats_grid": [
+        { "value": "5+", "label": "Years Building" },
+        { "value": "38", "label": "GitHub Repositories" },
+        { "value": "$100k+", "label": "Trading Systems Volume" },
+        { "value": "32k", "label": "Peak Concurrent Users" }
+      ]
     },
     "career_timeline": {
-      "elements": [
-        "Vertical Timeline with active node connectors & company badges",
-        "1. OriginTrace (COO, 2023 - Present) — Agri-traceability, EUDR/export compliance, blockchain verification for African agricultural exports.",
-        "2. Esusu Inc (Senior Blockchain Engineer / Consultant) — Decentralized credit identity & financial inclusion systems.",
-        "3. Nanocodes (Lead Software Engineer) — Scalable web applications, high-concurrency microservices, fintech infrastructure.",
-        "4. RETHINK TECH (Tech Operator & Fullstack Developer) — Developer community building, Web3 advisory, client systems."
-      ],
-      "test_ids": {
-        "timeline_section": "career-timeline-section",
-        "role_origintrace": "career-role-origintrace",
-        "role_esusu": "career-role-esusu",
-        "role_nanocodes": "career-role-nanocodes",
-        "role_rethink": "career-role-rethink"
-      }
+      "layout": "Vertical editorial timeline with custom node markers and dates",
+      "positions": [
+        {
+          "role": "COO & Co-Founder",
+          "company": "OriginTrace",
+          "period": "2023 — Present",
+          "desc": "Leading operational & technical architecture for EUDR-compliant agricultural traceability across African cocoa and coffee value chains."
+        },
+        {
+          "role": "Blockchain Engineer",
+          "company": "Esusu Inc",
+          "period": "2022 — 2023",
+          "desc": "Engineered decentralized credit data verification protocols and smart contracts."
+        },
+        {
+          "role": "Lead Systems Engineer",
+          "company": "Nanocodes Programming Limited",
+          "period": "2021 — 2022",
+          "desc": "Architected high-concurrency Web3 infrastructure and backend APIs handling 30k+ active sessions."
+        },
+        {
+          "role": "Software Developer",
+          "company": "RETHINK TECH",
+          "period": "2020 — 2021",
+          "desc": "Full-stack development for decentralized applications and enterprise software."
+        }
+      ]
     },
     "origintrace_spotlight": {
-      "elements": [
-        "Dedicated Venture Showcase Banner with Emerald Gradient Glow & High-Res Supply Chain Visual",
-        "Problem: Global export compliance (EUDR) requires verifiable farm-to-port traceability.",
-        "Solution: OriginTrace's blockchain-backed compliance ledger ensuring African produce meets international standards.",
-        "Highlights: GITEX Global Delegation engagement & Ministry of Agriculture partnerships in Nigeria."
-      ],
-      "test_ids": {
-        "origintrace_section": "origintrace-spotlight-section",
-        "gitex_badge": "origintrace-gitex-badge",
-        "solution_card": "origintrace-solution-card",
-        "govt_card": "origintrace-government-engagement-card"
-      }
+      "style": "Full-bleed Obsidian Dark Section (#141513) creating a dramatic visual pause",
+      "background_image": "https://images.pexels.com/photos/30255157/pexels-photo-30255157.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "content": "Highlighting EUDR export compliance, satellite geolocation mapping for African farms, and cryptographic proof of provenance."
     },
-    "projects": {
-      "elements": [
-        "Top GitHub Repos Card Grid (38+ repositories highlight)",
-        "Cards featuring tech stack, star count, forks, and direct GitHub links",
-        "Project 1: agri-trace-contracts (Solidity/Hardhat - Supply chain provenance on L2)",
-        "Project 2: trading-engine-go (Go - Ultra-low latency $100k volume trading matcher)",
-        "Project 3: sub-second-indexer (Rust/Substrate - High-throughput Web3 event listener)",
-        "Project 4: esusu-credit-vault (Solidity/React - Peer-to-peer ROSCA protocol)"
-      ],
-      "test_ids": {
-        "projects_section": "github-projects-section",
-        "project_card_1": "project-card-agri-trace-contracts",
-        "project_card_2": "project-card-trading-engine-go",
-        "project_card_3": "project-card-sub-second-indexer",
-        "project_card_4": "project-card-esusu-credit-vault"
-      }
+    "github_projects": {
+      "style": "Asymmetric editorial grid with 1px border frames and live repository tags",
+      "filter_tags": ["All", "Blockchain", "Agritech", "Trading / Automation", "Open Source"]
     },
-    "thestartupguide_brand": {
-      "elements": [
-        "Creator & Educator Identity section ('TheStartupGuide')",
-        "Mission: Educating 10,000+ African builders on Web3 architecture, startup execution, and tokenomics.",
-        "Content Pillars: Tech Tutorials, Operator Insights, Web3 Masterclasses, Code Walkthroughs."
-      ],
-      "test_ids": {
-        "startupguide_section": "startupguide-brand-section",
-        "creator_card": "startupguide-creator-card"
-      }
+    "startup_guide_educator": {
+      "vibe": "The Educator Identity — empowering 10,000+ African developers through structured guides, dispatches, and technical mentorship.",
+      "key_pillars": ["Sovereign Developer Mindset", "Production Rust & Solidity", "Building for Emerging Markets"]
     },
-    "speaking_and_ecosystem": {
-      "elements": [
-        "Keynote & Panel Appearances timeline grid",
-        "GITEX AI Nigeria — Speaker on Blockchain & Government AI Infrastructure",
-        "Founder Dojo Imo State — Ecosystem Mentor & Tech Keynote",
-        "Federal Ministry Engagement — Advisory on Agricultural Digital Compliance"
-      ],
-      "test_ids": {
-        "speaking_section": "speaking-ecosystem-section",
-        "speaker_card_gitex": "speaking-card-gitex",
-        "speaker_card_dojo": "speaking-card-founder-dojo",
-        "speaker_card_ministry": "speaking-card-ministry"
-      }
+    "journal_section": {
+      "layout": "Editorial newspaper column split with article reading time, field tags, and hover preview effects",
+      "route": "/journal/:slug"
+    },
+    "speaking_ecosystem": {
+      "events": [
+        { "event": "Avalanche House L2 Summit", "topic": "Decentralized Supply Chain Compliance", "year": "2024" },
+        { "event": "Web3 Africa Tech Conference", "topic": "Building High-Throughput Web3 Systems", "year": "2023" },
+        { "event": "DevFest Lagos", "topic": "Automated Trading Infrastructure in Node & Rust", "year": "2023" }
+      ]
     },
     "contact": {
-      "elements": [
-        "Interactive Form saving inquiries to FastAPI backend database",
-        "Fields: Name, Email, Subject/Role, Message, Budget/Interest Dropdown",
-        "Instant validation with Zod/react-hook-form, Sonner toast notification on success, loading state during request",
-        "Direct email & location info (Lagos/Abuja, Nigeria · Global Remote)"
-      ],
-      "test_ids": {
-        "contact_section": "contact-section",
-        "form": "contact-form",
-        "input_name": "contact-input-name",
-        "input_email": "contact-input-email",
-        "input_subject": "contact-input-subject",
-        "input_message": "contact-input-message",
-        "submit_button": "contact-submit-button"
-      }
+      "style": "Clean editorial dispatch form with live status indicator (POST to backend with Sonner toast feedback)",
+      "fields": ["Name", "Email", "Subject", "Message"]
     },
     "footer": {
-      "elements": [
-        "Dark Executive Footer with large watermarked logo 'ANTHONY NWEKE'",
-        "Social Icons with handles: X (@anthonyslav1), GitHub, LinkedIn, Farcaster",
-        "Quick Jump Navigation",
-        "Copyright notice & Nigerian Web3 Builder badge"
-      ],
-      "test_ids": {
-        "footer_section": "main-footer-section",
-        "footer_x_link": "footer-social-x",
-        "footer_github_link": "footer-social-github",
-        "footer_linkedin_link": "footer-social-linkedin",
-        "footer_farcaster_link": "footer-social-farcaster"
-      }
+      "style": "High-contrast dark footer section with giant brand typography 'ANTHONY NWEKE' (text-7xl+ / fluid text) + direct social links + copyright notice"
+    },
+    "admin": {
+      "pages": ["/admin/login", "/admin/dashboard"],
+      "guideline": "Keep clean, highly usable, compact, and functional with standard table/form controls."
     }
   },
   "image_urls": {
-    "builder_portrait": "https://images.unsplash.com/photo-1622124549569-734d5a66859d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwzfHx0ZWNoJTIwZXhlY3V0aXZlJTIwZGFyayUyMHBvcnRyYWl0JTIwYmxvY2tjaGFpbiUyMGJ1aWxkZXJ8ZW58MHx8fHwxNzg5ODkyMzU5fDA&ixlib=rb-4.1.0&q=85",
-    "origintrace_agri_bg": "https://images.unsplash.com/photo-1627920769541-daa658ed6b59?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxhZ3JpY3VsdHVyZSUyMHRlY2hub2xvZ3klMjBzdXBwbHklMjBjaGFpbiUyMGV4cG9ydCUyMGNvbXBsaWFuY2V8ZW58MHx8fHwxNzg5ODkyMzU5fDA&ixlib=rb-4.1.0&q=85",
-    "speaking_stage": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHx0ZWNoJTIwY29uZmVyZW5jZSUyMHNwZWFraW5nJTIwcGFuZWwlMjBldmVudCUyMHByZXNlbnRlcnxlbnwwfHx8fDE3ODk4OTIzNjh8MA&ixlib=rb-4.1.0&q=85",
-    "panel_discussion": "https://images.pexels.com/photos/8344905/pexels-photo-8344905.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    "headshot": "/anthony.jpg",
+    "github_avatar": "/anthony-github-avatar.jpg",
+    "agritech_hero": "https://images.pexels.com/photos/30255157/pexels-photo-30255157.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "farm_landscape": "https://images.unsplash.com/photo-1755505801186-63eb6ab867de?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwzfHxhZnJpY2FuJTIwYWdyaWN1bHR1cmFsJTIwbGFuZHNjYXBlJTIwZmllbGQlMjBmYXJtJTIwZXhwb3J0fGVufDB8fHx8MTc5MDAzMjAyNHww&ixlib=rb-4.1.0&q=85"
   },
-  "interactive_states_and_motion": {
-    "framer_motion_usage": "Animate-in viewport scroll triggers for section cards using opacity and translateY",
-    "hover_effects": "Card lift (-translate-y-1.5), border glow change from slate-800 to emerald-500/50, subtle radial ambient glow",
-    "stat_counter_animation": "Count up effect when scrolling into view for stats (5+ yrs, 38 repos, $100k, 32k users)",
-    "toasts": "Sonner toast popup on successful contact form submission: 'Message Sent! Anthony will get back to you shortly.'"
+  "accessibility_and_testing": {
+    "wcag_compliance": "All body copy text (#111210 on #F5F2EB) meets WCAG AAA standard (>12:1 ratio). Terracotta (#D95232) is used with white text on buttons to ensure 4.8:1 ratio.",
+    "testing_attribute_requirement": "EVERY interactive element (buttons, links, inputs, cards, nav items, forms, tabs) MUST include data-testid attribute in kebab-case.",
+    "required_testids": [
+      "data-testid='navbar'",
+      "data-testid='nav-link-about'",
+      "data-testid='nav-link-ventures'",
+      "data-testid='nav-link-projects'",
+      "data-testid='nav-link-journal'",
+      "data-testid='nav-link-contact'",
+      "data-testid='hero-cta-explore'",
+      "data-testid='hero-cta-journal'",
+      "data-testid='social-x'",
+      "data-testid='social-github'",
+      "data-testid='social-linkedin'",
+      "data-testid='stat-years'",
+      "data-testid='stat-repos'",
+      "data-testid='stat-volume'",
+      "data-testid='stat-users'",
+      "data-testid='contact-form'",
+      "data-testid='contact-submit-btn'",
+      "data-testid='journal-card'",
+      "data-testid='project-card'"
+    ]
   },
   "instructions_to_main_agent": [
-    "Build a single-page responsive layout with smooth anchor scrolling for all nav sections.",
-    "Maintain high-contrast dark palette with deep obsidian (#090A0F) and crisp emerald (#10B981) highlights.",
-    "Use Framer Motion for scroll entrance animations and hover states.",
-    "Implement the contact form using axios POST to backend endpoint /api/contact, and trigger Sonner toast on success.",
-    "Ensure every interactive element has the exact data-testid specified in guidelines."
-  ]
+    "1. Replace dark background colors (#090A0F, #0F1117) with warm paper alabaster (#F5F2EB).",
+    "2. Ensure Google Fonts 'Instrument Serif', 'Plus Jakarta Sans', and 'Space Mono' are added in index.html or index.css.",
+    "3. Replace all soft rounded corners (rounded-xl, rounded-2xl) with sharp 0px/4px border radius and 1px solid hairline borders.",
+    "4. Highlight Anthony's real headshot (/anthony.jpg) in the Hero with an archival passport-style photo border and field coordinates.",
+    "5. Ensure all interactive components maintain their data-testid attributes for automated test suite compatibility.",
+    "6. Make the page feel like a high-end physical dispatch journal from a top-tier engineer and founder."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "dark_color_gradients": "DO NOT use dark color gradients. Use flat rich surface blocks.",
+    "transitions": "Avoid transition: all. Use targeted transitions on background-color, border-color, and opacity.",
+    "alignment": "Do not center align app container globally.",
+    "spacing": "Maintain 2-3x generous spacing with p-8 / py-20 / py-28.",
+    "toasts": "Use Sonner for toast notifications in contact form submitting.",
+    "emojis": "NEVER use AI emojis like 🤖, 🧠, 💡 for UI icons."
+  }
 }

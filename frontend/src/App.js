@@ -19,6 +19,8 @@ import { Footer } from "@/components/portfolio/Footer";
 import JournalPost from "@/components/portfolio/JournalPost";
 import AdminLogin from "@/components/admin/AdminLogin";
 import AdminDashboard from "@/components/admin/AdminDashboard";
+import ForgotPassword from "@/components/admin/ForgotPassword";
+import ResetPassword from "@/components/admin/ResetPassword";
 import { ProtectedRoute } from "@/components/admin/ProtectedRoute";
 
 const Home = () => (
@@ -54,6 +56,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/journal/:slug" element={<JournalPost />} />
             <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/forgot-password" element={<ForgotPassword />} />
+            <Route path="/admin/reset-password" element={<ResetPassword />} />
             <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
           </Routes>
         </AuthProvider>

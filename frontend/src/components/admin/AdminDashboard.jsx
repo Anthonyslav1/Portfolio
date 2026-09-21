@@ -129,7 +129,7 @@ export default function AdminDashboard() {
             {messages === null && <p className="font-mono2 text-sm text-slate-500">Loading...</p>}
             {messages?.length === 0 && <p data-testid="admin-messages-empty" className="text-sm text-slate-500">No enquiries yet.</p>}
             {messages?.map((m) => (
-              <div key={m.id} data-testid={`admin-message-${m.id}`} className="card-surface p-6">
+              <div key={m.id} data-testid={`admin-message-${m.id}`} className="admin-card p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-display font-semibold text-slate-100">{m.subject}</p>
@@ -159,7 +159,7 @@ export default function AdminDashboard() {
               {posts === null && <p className="font-mono2 text-sm text-slate-500">Loading...</p>}
               {posts?.length === 0 && <p className="text-sm text-slate-500">No posts yet.</p>}
               {posts?.map((p) => (
-                <div key={p.id} data-testid={`admin-post-${p.id}`} className="card-surface p-6 flex flex-wrap items-center justify-between gap-4">
+                <div key={p.id} data-testid={`admin-post-${p.id}`} className="admin-card p-6 flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-3">
                       <p className="font-display font-semibold text-slate-100">{p.title}</p>
@@ -184,7 +184,7 @@ export default function AdminDashboard() {
         )}
 
         {tab === "journal" && editing && (
-          <form data-testid="admin-post-form" onSubmit={savePost} className="mt-8 card-surface p-7 flex flex-col gap-5 max-w-3xl">
+          <form data-testid="admin-post-form" onSubmit={savePost} className="mt-8 admin-card p-7 flex flex-col gap-5 max-w-3xl">
             <h2 className="font-display text-lg font-semibold text-slate-100">{editing.id ? "Edit post" : "New post"}</h2>
             <input data-testid="admin-post-title-input" required minLength={3} placeholder="Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className={inputCls} />
             <input data-testid="admin-post-excerpt-input" placeholder="Excerpt (shown on cards)" value={form.excerpt} onChange={(e) => setForm({ ...form, excerpt: e.target.value })} className={inputCls} />

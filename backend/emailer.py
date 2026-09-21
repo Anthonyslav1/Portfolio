@@ -123,3 +123,23 @@ async def notify_contact_message(*, name: str, email: str, subject: str, interes
     except Exception as e:
         logger.error(f"Contact notification email failed: {e}")
         return None
+
+
+async def send_password_reset(*, to: str, token: str) -> str | None:
+    base = os.environ.get("APP_URL", "").rstrip("/")
+    link = f"{base}/admin/reset-password?token={token}"
+    subject = "Reset your admin password"
+    html = (
+        '<table role="presentation" width="100%"><tr><td style="padding:24px;'
+        'font-family:Arial,sans-serif;color:#111">'
+        '<h2 style="margin:0 0 16px">Password reset</h2>'
+        '<p>A password reset was requested for your Anthony Nweke Portfolio admin account.</p>'
+        f'<p><a href="{link}" style="display:inline-block;background:#D95232;color:#fff;'
+        'padding:12px 24px;text-decoration:none;font-family:Arial,sans-serif">Reset password</a></p>'
+        '<p style="font-size:13px;color:#555">This link expires in 1 hour and can only be used once. '
+        'If you did not request this, you can ignore this email.</p>'
+        '<p style="font-size:12px;color:#888">Sent by the Anthony Nweke Portfolio. We never '
+        'ask for your password or card details by email.</p>'
+        '</td></tr></table>'
+    )
+    return await send_email(to=to, subject=subject, html=html)

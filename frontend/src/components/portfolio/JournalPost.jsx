@@ -17,42 +17,47 @@ export default function JournalPost() {
   }, [slug]);
 
   return (
-    <div className="min-h-screen bg-[#090A0F]">
-      <header className="border-b border-white/10 backdrop-blur-xl bg-[#090A0F]/80">
-        <div className="px-4 sm:px-6 lg:px-12 max-w-3xl mx-auto h-20 flex items-center justify-between">
-          <Link to="/" data-testid="journal-post-brand" className="font-display font-bold text-lg text-white">
-            ANTHONY NWEKE<span className="text-emerald-400">.</span>
+    <div className="min-h-screen bg-[#F5F2EB]">
+      <header className="border-b border-neutral-900/10 bg-[#F5F2EB]/85 backdrop-blur-md sticky top-0 z-40">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+          <Link to="/" data-testid="journal-post-brand" className="font-display text-2xl text-[#111210]">
+            Anthony Nweke<span className="text-[#D95232]">.</span>
           </Link>
-          <Link to="/" data-testid="journal-post-back-link" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-emerald-400 transition-colors">
-            <ArrowLeft size={16} /> Back
+          <Link to="/" data-testid="journal-post-back-link" className="inline-flex items-center gap-2 font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#52544E] hover:text-[#D95232] transition-colors">
+            <ArrowLeft size={14} /> All Dispatches
           </Link>
         </div>
       </header>
-      <main className="px-4 sm:px-6 max-w-3xl mx-auto py-16">
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
         {missing && (
-          <p data-testid="journal-post-not-found" className="text-slate-400">This essay doesn't exist or isn't published yet.</p>
+          <p data-testid="journal-post-not-found" className="text-[#52544E]">This dispatch doesn't exist or isn't published yet.</p>
         )}
-        {!post && !missing && <p className="font-mono2 text-sm text-slate-500">Loading...</p>}
+        {!post && !missing && <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">Loading...</p>}
         {post && (
           <article data-testid="journal-post-article">
-            <span className="font-mono2 text-xs text-emerald-400">
+            <span className="font-mono2 text-xs uppercase tracking-[0.25em] text-[#D95232]">
               {new Date(post.created_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
             </span>
-            <h1 className="font-display mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 className="font-display mt-4 text-4xl sm:text-5xl tracking-tight text-[#111210] leading-[1.05]">
               {post.title}
             </h1>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap gap-2">
               {post.tags.map((t) => (
-                <span key={t} className="font-mono2 text-[11px] text-slate-400 bg-[#12141D] border border-[#1F2433] px-2.5 py-1 rounded-full">
+                <span key={t} className="font-mono2 text-[10px] uppercase tracking-[0.15em] text-[#83867D] border border-neutral-900/15 px-2.5 py-1">
                   {t}
                 </span>
               ))}
             </div>
-            <div className="mt-10 space-y-6">
+            <div className="mt-12 space-y-7 border-t border-neutral-900/10 pt-12">
               {post.content.split(/\n{2,}/).map((para, i) => (
-                <p key={i} className="text-base text-slate-300 leading-relaxed">{para}</p>
+                <p key={i} className={`leading-relaxed ${i === 0 ? "font-display text-xl sm:text-2xl text-[#111210] leading-snug" : "text-base text-[#52544E]"}`}>
+                  {para}
+                </p>
               ))}
             </div>
+            <p className="mt-14 font-mono2 text-[11px] uppercase tracking-[0.25em] text-[#83867D] border-t border-neutral-900/10 pt-6">
+              Filed by Anthony Nweke — The Startup Guide
+            </p>
           </article>
         )}
       </main>

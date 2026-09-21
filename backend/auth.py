@@ -1,13 +1,15 @@
 import os
 import uuid
+import secrets
 import logging
 import bcrypt
 import jwt
 from datetime import datetime, timezone, timedelta
 from fastapi import APIRouter, Request, Response, HTTPException
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 
 from database import db
+from emailer import send_password_reset
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/auth")
@@ -103,6 +105,52 @@ async def logout(response: Response):
 @router.get("/me")
 async def me(request: Request):
     return await get_current_admin(request)
+
+
+class ForgotInput(BaseModel):
+    email: EmailStr
+
+
+class ResetInput(BaseModel):
+    token: str
+    password: str = Field(min_length=8, max_length=128)
+
+
+@router.post("/forgot-password")
+async def forgot_password(input: ForgotInput):
+    email = input.email.lower()
+    user = await db.users.find_one({"email": email})
+    if user:
+        token = secrets.token_urlsafe(32)
+        await db.password_reset_tokens.insert_one({
+            "token": token,
+            "email": email,
+            "expires_at": datetime.now(timezone.utc) + timedelta(hours=1),
+            "used": False,
+            "created_at": datetime.now(timezone.utc),
+        })
+        try:
+            await send_password_reset(to=email, token=token)
+        except Exception as e:
+            logger.error(f"Password reset email failed: {e}")
+    return {"status": "ok"}
+
+
+@router.post("/reset-password")
+async def reset_password(input: ResetInput):
+    rec = await db.password_reset_tokens.find_one({"token": input.token, "used": False})
+    now = datetime.now(timezone.utc)
+    if not rec:
+        raise HTTPException(status_code=400, detail="Invalid or expired reset link")
+    expires = rec["expires_at"]
+    if expires.tzinfo is None:
+        expires = expires.replace(tzinfo=timezone.utc)
+    if expires < now:
+        raise HTTPException(status_code=400, detail="Invalid or expired reset link")
+    await db.users.update_one({"email": rec["email"]}, {"$set": {"password_hash": hash_password(input.password)}})
+    await db.password_reset_tokens.update_one({"_id": rec["_id"]}, {"$set": {"used": True}})
+    await db.login_attempts.delete_many({"identifier": {"$regex": f":{rec['email']}$"}})
+    return {"status": "password updated"}
 
 
 async def seed_admin():

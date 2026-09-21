@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; background: #F5F2EB; font-family: 'Plus Jakarta Sans', sans-serif; display: flex; overflow: hidden; position: relative; }
+  .left { flex: 1.4; padding: 72px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+  .stamp { font-family: 'Space Mono', monospace; font-size: 15px; letter-spacing: 0.28em; text-transform: uppercase; color: #52544E; border: 1px solid rgba(17,18,16,0.25); display: inline-block; padding: 8px 14px; width: fit-content; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 92px; line-height: 0.98; color: #111210; letter-spacing: -0.02em; }
+  h1 em { color: #D95232; }
+  .sub { margin-top: 26px; font-size: 22px; color: #52544E; font-weight: 400; max-width: 520px; line-height: 1.45; }
+  .meta { font-family: 'Space Mono', monospace; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #83867D; }
+  .right { flex: 1; border-left: 1px solid rgba(17,18,16,0.15); padding: 48px; display: flex; align-items: center; justify-content: center; }
+  .frame { border: 1px solid rgba(17,18,16,0.85); padding: 12px; background: #FAF8F5; }
+  .frame img { width: 330px; height: 420px; object-fit: cover; object-position: top; display: block; }
+  .bar { position: absolute; bottom: 0; left: 0; right: 0; height: 14px; background: #D95232; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <span class="stamp">The Startup Guide · Dispatch Nº 001</span>
+    <div>
+      <h1>Anthony<br/>Nweke<em>.</em></h1>
+      <p class="sub">Blockchain architect &amp; COO of OriginTrace — building agri-traceability and export-compliance infrastructure across Africa.</p>
+    </div>
+    <p class="meta">Enugu, Nigeria — 06.52°N / 07.51°E</p>
+  </div>
+  <div class="right">
+    <div class="frame"><img src="/anthony.jpg" alt="Anthony Nweke" /></div>
+  </div>
+  <div class="bar"></div>
+</body>
+</html>

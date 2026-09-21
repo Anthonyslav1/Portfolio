@@ -36,13 +36,21 @@ User is building a personal website for Anthony Nweke (aka "Anthony TheStartupGu
 - GET /api/contact now admin-only (401 public)
 - Award-level motion pass: kinetic masked line-reveal hero, 3D mouse-tilt portrait with clip reveal + spotlight, slow editorial marquee, numbered chapter eyebrows (01–08), manifesto lines, Lenis momentum scrolling with anchor offset
 
+## Implemented (2026-09-21, v2 redesign)
+- FULL REDESIGN after user rejected dark theme as "looks AI": "Sovereign Dispatch" editorial identity — warm alabaster paper (#F5F2EB), ink charcoal, terracotta (#D95232) + ochre accents, Instrument Serif / Plus Jakarta Sans / Space Mono, Swiss hairline grid, sharp corners, asymmetric layouts
+- Passport-frame hero portrait with coordinate stamps; paper ticker marquee; sticky manifesto index; editorial list-style timeline/journal/speaking; obsidian OriginTrace section; giant-type dark footer
+- First real journal article published: "Trust Is the Real Infrastructure" (slug: trust-is-the-real-infrastructure), placeholder removed
+- Social-share cards: OG/Twitter meta in index.html + generated /og-image.png (1200x630, composed from headshot)
+- Forgot-password flow: /admin/forgot-password emails a 1-hour single-use reset link to ADMIN_EMAIL; /admin/reset-password sets new password; verified end-to-end incl. token single-use (400 on reuse)
+- Admin pages keep a self-contained dark theme (admin-card class)
+
 ## Backlog
+- P1: Custom domain (anthonynweke.com) — user must own domain; deploy app, then point DNS A/CNAME records at the deployment; update APP_URL + og:url/og:image to the domain
 - P1: Anthony-approved bio copy review
 - P2: Confirm whether to publish Telegram @slav4all / WhatsApp contact
-- P2: Custom domain + SEO meta/OG images
 - P2: Rich-text/Markdown rendering for journal posts
 
 ## Next Tasks
-1. Anthony logs into /admin and publishes his first real journal essay
-2. Custom domain + OG meta tags
-3. Password reset flow (forgot-password endpoint exists in playbook, not built)
+1. Deploy + connect custom domain (needs the domain registered)
+2. Anthony reviews/edits the first article in /admin
+3. Restyle admin pages to paper theme for full cohesion

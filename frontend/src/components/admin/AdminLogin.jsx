@@ -36,7 +36,7 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen bg-[#090A0F] grid-texture flex items-center justify-center px-4">
-      <form data-testid="admin-login-form" onSubmit={submit} className="card-surface p-8 w-full max-w-md">
+      <form data-testid="admin-login-form" onSubmit={submit} className="admin-card p-8 w-full max-w-md">
         <Link to="/" className="font-display font-bold text-lg text-white">
           ANTHONY NWEKE<span className="text-emerald-400">.</span>
         </Link>
@@ -52,6 +52,11 @@ export default function AdminLogin() {
           {error && (
             <p data-testid="admin-login-error" className="text-sm text-red-400">{error}</p>
           )}
+          <div className="text-right">
+            <Link to="/admin/forgot-password" data-testid="admin-login-forgot-link" className="text-xs text-slate-500 hover:text-emerald-400 transition-colors">
+              Forgot password?
+            </Link>
+          </div>
           <button
             data-testid="admin-login-submit-button"
             type="submit"

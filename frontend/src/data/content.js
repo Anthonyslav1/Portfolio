@@ -6,10 +6,10 @@ export const SOCIALS = {
 };
 
 export const STATS = [
-  { id: "stat-metric-years-experience", value: 5, suffix: "+", label: "Years in Blockchain" },
-  { id: "stat-metric-repos-count", value: 38, suffix: "", label: "Public GitHub Repos" },
-  { id: "stat-metric-trading-volume", prefix: "$", value: 100, suffix: "k", label: "Trading Systems Built" },
-  { id: "stat-metric-concurrent-users", value: 32, suffix: "k+", label: "Concurrent Users Supported" },
+  { id: "stat-years", value: 5, suffix: "+", label: "Years Building" },
+  { id: "stat-repos", value: 38, suffix: "", label: "GitHub Repositories" },
+  { id: "stat-volume", prefix: "$", value: 100, suffix: "k+", label: "Trading Systems Volume" },
+  { id: "stat-users", value: 32, suffix: "k", label: "Peak Concurrent Users" },
 ];
 
 export const TIMELINE = [

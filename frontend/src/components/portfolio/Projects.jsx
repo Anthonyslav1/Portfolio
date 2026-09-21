@@ -2,10 +2,12 @@ import { motion } from "framer-motion";
 import { Github, ArrowUpRight } from "lucide-react";
 import { PROJECTS, SOCIALS } from "@/data/content";
 
+const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5"];
+
 export const Projects = () => {
   return (
-    <section id="projects" data-testid="github-projects-section" className="py-20 lg:py-28">
-      <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+    <section id="projects" data-testid="github-projects-section" className="py-20 sm:py-28 lg:py-36 border-b border-neutral-900/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -14,11 +16,11 @@ export const Projects = () => {
           className="flex flex-wrap items-end justify-between gap-6"
         >
           <div>
-            <span className="eyebrow-badge">Chapter 04 · Open Source</span>
-            <h2 className="font-display mt-6 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-              Selected GitHub work
+            <span className="font-mono2 text-xs uppercase tracking-[0.25em] text-[#D95232]">04 / Open Source</span>
+            <h2 className="font-display mt-3 text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.05] text-[#111210]">
+              Selected GitHub Work
             </h2>
-            <p className="mt-4 text-base text-slate-400 max-w-2xl">
+            <p className="mt-4 text-base text-[#52544E] max-w-2xl">
               38 public repositories across Solidity, TypeScript, Python, Java and Kotlin — verifiable, in the open.
             </p>
           </div>
@@ -27,12 +29,14 @@ export const Projects = () => {
             href={SOCIALS.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+            className="group inline-flex items-center gap-2 font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#111210] hover:text-[#D95232] transition-colors"
           >
-            <Github size={16} /> All 38 repos <ArrowUpRight size={14} />
+            <Github size={15} /> All 38 repos
+            <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </motion.div>
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <div className="mt-14 grid lg:grid-cols-12 gap-5">
           {PROJECTS.map((p, i) => (
             <motion.a
               key={p.id}
@@ -40,20 +44,20 @@ export const Projects = () => {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="card-surface p-7 flex flex-col group"
+              className={`card-surface project-card p-8 flex flex-col group ${SPANS[i % SPANS.length]}`}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
+              transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono2 text-sm text-emerald-400">{p.name}</span>
-                <ArrowUpRight size={18} className="text-slate-600 group-hover:text-emerald-400 transition-colors" />
+                <span className="font-mono2 text-sm text-[#111210]">{p.name}</span>
+                <ArrowUpRight size={18} className="text-[#83867D] group-hover:text-[#D95232] transition-colors" />
               </div>
-              <p className="mt-4 text-sm text-slate-400 leading-relaxed flex-1">{p.desc}</p>
+              <p className="mt-4 text-sm text-[#52544E] leading-relaxed flex-1">{p.desc}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {p.tags.map((t) => (
-                  <span key={t} className="font-mono2 text-[11px] text-slate-500 bg-[#0E1017] border border-[#1F2433] px-2.5 py-1 rounded-full">
+                  <span key={t} className="font-mono2 text-[10px] uppercase tracking-[0.15em] text-[#83867D] border border-neutral-900/15 px-2.5 py-1">
                     {t}
                   </span>
                 ))}

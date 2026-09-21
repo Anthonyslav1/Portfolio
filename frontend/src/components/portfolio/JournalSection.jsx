@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { PenLine, ArrowUpRight } from "lucide-react";
 import { API } from "@/context/AuthContext";
 
+const readTime = (content) => Math.max(1, Math.round((content || "").split(/\s+/).length / 200));
+
 export const JournalSection = () => {
   const [posts, setPosts] = useState(null);
 
@@ -13,55 +15,67 @@ export const JournalSection = () => {
   }, []);
 
   return (
-    <section id="journal" data-testid="journal-section" className="py-20 lg:py-28">
-      <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+    <section id="journal" data-testid="journal-section" className="py-20 sm:py-28 lg:py-36 border-b border-neutral-900/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
         >
-          <span className="eyebrow-badge">Chapter 06 · Journal</span>
-          <h2 className="font-display mt-6 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+          <span className="font-mono2 text-xs uppercase tracking-[0.25em] text-[#D95232]">06 / Field Journal</span>
+          <h2 className="font-display mt-3 text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.05] text-[#111210]">
             The Startup Guide Journal
           </h2>
-          <p className="mt-4 text-base text-slate-400 max-w-2xl">
+          <p className="mt-4 text-base text-[#52544E] max-w-2xl">
             Long-form notes on Web3 architecture, startup execution and building in Nigeria.
           </p>
         </motion.div>
-        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {posts === null && <p className="text-sm text-slate-500 font-mono2">Loading essays...</p>}
+
+        <div className="mt-14">
+          {posts === null && <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">Loading dispatches...</p>}
           {posts !== null && posts.length === 0 && (
-            <div data-testid="journal-empty-state" className="card-surface p-7 md:col-span-2 lg:col-span-3">
-              <PenLine size={20} className="text-emerald-400" />
-              <p className="mt-4 text-sm text-slate-400">First essays are being written — check back soon.</p>
+            <div data-testid="journal-empty-state" className="border-t border-neutral-900/10 py-10 flex items-center gap-4">
+              <PenLine size={18} className="text-[#D95232]" />
+              <p className="text-sm text-[#52544E]">First essays are being written — check back soon.</p>
             </div>
           )}
           {posts?.map((p, i) => (
             <motion.div
               key={p.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
+              transition={{ duration: 0.5, delay: i * 0.05 }}
             >
-              <Link data-testid={`journal-card-${p.slug}`} to={`/journal/${p.slug}`} className="card-surface p-7 flex flex-col h-full group">
-                <span className="font-mono2 text-[11px] text-slate-500">
-                  {new Date(p.created_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
-                </span>
-                <h3 className="font-display mt-3 text-lg font-semibold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed flex-1">{p.excerpt}</p>
-                <div className="mt-5 flex items-center justify-between">
-                  <div className="flex flex-wrap gap-2">
+              <Link
+                data-testid={`journal-card-${p.slug}`}
+                to={`/journal/${p.slug}`}
+                className="journal-card group border-t border-neutral-900/10 py-9 grid sm:grid-cols-12 gap-4 items-baseline"
+              >
+                <div className="sm:col-span-3">
+                  <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">
+                    {new Date(p.created_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+                  </p>
+                  <p className="mt-1 font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#83867D]">
+                    {readTime(p.content)} min read
+                  </p>
+                </div>
+                <div className="sm:col-span-8">
+                  <h3 className="font-display text-2xl sm:text-3xl text-[#111210] group-hover:text-[#D95232] transition-colors">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#52544E] leading-relaxed max-w-2xl">{p.excerpt}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {p.tags.map((t) => (
-                      <span key={t} className="font-mono2 text-[11px] text-slate-500 bg-[#0E1017] border border-[#1F2433] px-2.5 py-1 rounded-full">
+                      <span key={t} className="font-mono2 text-[10px] uppercase tracking-[0.15em] text-[#83867D] border border-neutral-900/15 px-2 py-0.5">
                         {t}
                       </span>
                     ))}
                   </div>
-                  <ArrowUpRight size={16} className="text-slate-600 group-hover:text-emerald-400 transition-colors" />
+                </div>
+                <div className="sm:col-span-1 sm:justify-self-end">
+                  <ArrowUpRight size={20} className="text-[#83867D] group-hover:text-[#D95232] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </Link>
             </motion.div>

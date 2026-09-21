@@ -1,50 +1,46 @@
 import { motion } from "framer-motion";
-import { Mic2 } from "lucide-react";
 import { SPEAKING } from "@/data/content";
-
-const STAGE_BG = "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHx0ZWNoJTIwY29uZmVyZW5jZSUyMHNwZWFraW5nJTIwcGFuZWwlMjBldmVudCUyMHByZXNlbnRlcnxlbnwwfHx8fDE3ODk4OTIzNjh8MA&ixlib=rb-4.1.0&q=85";
 
 export const Speaking = () => {
   return (
-    <section id="speaking" data-testid="speaking-ecosystem-section" className="py-20 lg:py-28 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.06]">
-        <img src={STAGE_BG} alt="" className="w-full h-full object-cover" loading="lazy" />
-      </div>
-      <div className="px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto relative">
+    <section id="speaking" data-testid="speaking-ecosystem-section" className="py-20 sm:py-28 lg:py-36 border-b border-neutral-900/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
         >
-          <span className="eyebrow-badge">Chapter 07 · Speaking &amp; Ecosystem</span>
-          <h2 className="font-display mt-6 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-            In the rooms where it happens
+          <span className="font-mono2 text-xs uppercase tracking-[0.25em] text-[#D95232]">07 / Ecosystem</span>
+          <h2 className="font-display mt-3 text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.05] text-[#111210]">
+            In the Rooms Where It Happens
           </h2>
-          <p className="mt-4 text-base text-slate-400 max-w-2xl">
+          <p className="mt-4 text-base text-[#52544E] max-w-2xl">
             Active across Nigeria's digital-economy circuit — expos, government sessions and founder programs.
           </p>
         </motion.div>
-        <div className="mt-12 grid md:grid-cols-3 gap-6 lg:gap-8">
+
+        <div className="mt-14">
           {SPEAKING.map((s, i) => (
             <motion.div
               key={s.id}
               data-testid={s.id}
-              className="card-surface p-7"
-              initial={{ opacity: 0, y: 24 }}
+              className="border-t border-neutral-900/10 py-9 grid sm:grid-cols-12 gap-4 items-baseline group"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
             >
-              <div className="flex items-center justify-between">
-                <Mic2 size={20} className="text-emerald-400" />
-                <span className="font-mono2 text-[11px] uppercase tracking-widest text-slate-500 border border-[#1F2433] px-2.5 py-1 rounded-full">
-                  {s.tag}
-                </span>
+              <div className="sm:col-span-2">
+                <span className="stamp">{s.tag}</span>
               </div>
-              <h3 className="font-display mt-5 text-lg font-semibold text-slate-100">{s.event}</h3>
-              <p className="mt-1 font-mono2 text-xs text-emerald-400">{s.role}</p>
-              <p className="mt-4 text-sm text-slate-400 leading-relaxed">{s.detail}</p>
+              <div className="sm:col-span-6">
+                <h3 className="font-display text-2xl sm:text-3xl text-[#111210] group-hover:text-[#D95232] transition-colors">
+                  {s.event}
+                </h3>
+                <p className="mt-1 font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#D95232]">{s.role}</p>
+              </div>
+              <p className="sm:col-span-4 text-sm text-[#52544E] leading-relaxed">{s.detail}</p>
             </motion.div>
           ))}
         </div>

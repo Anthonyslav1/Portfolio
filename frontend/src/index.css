@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,11 +6,36 @@
 
 body {
     margin: 0;
-    font-family: 'Inter', sans-serif;
-    background-color: #090A0F;
-    color: #F8FAFC;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F5F2EB;
+    color: #111210;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+    font-family: 'Instrument Serif', Georgia, serif;
+}
+.font-mono2 {
+    font-family: 'Space Mono', monospace;
+}
+
+::selection {
+    background: #D95232;
+    color: #FFFFFF;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #F5F2EB;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(17, 18, 16, 0.25);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #D95232;
 }
 
 html.lenis,
@@ -36,74 +61,35 @@ html.lenis body {
     animation-play-state: paused;
 }
 
-::selection {
-    background: rgba(16, 185, 129, 0.35);
-    color: #F8FAFC;
-}
-
-::-webkit-scrollbar {
-    width: 10px;
-}
-::-webkit-scrollbar-track {
-    background: #090A0F;
-}
-::-webkit-scrollbar-thumb {
-    background: #1F2433;
-    border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #10B981;
-}
-
-.font-display {
-    font-family: 'Outfit', sans-serif;
-}
-.font-mono2 {
-    font-family: 'JetBrains Mono', monospace;
-}
-
-.card-surface {
-    background: #12141D;
-    border: 1px solid #1F2433;
-    border-radius: 1rem;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.card-surface:hover {
-    transform: translateY(-6px);
-    border-color: rgba(16, 185, 129, 0.5);
-    box-shadow: 0 0 25px rgba(16, 185, 129, 0.12);
-}
-
-.eyebrow-badge {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+.stamp {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: #10B981;
-    background: rgba(16, 185, 129, 0.08);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    padding: 0.3rem 0.85rem;
-    border-radius: 9999px;
+    letter-spacing: 0.25em;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(17, 18, 16, 0.25);
+    background: rgba(17, 18, 16, 0.04);
+    color: #52544E;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    width: fit-content;
 }
 
-.grid-texture {
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 48px 48px;
+.card-surface {
+    background: #FAF8F5;
+    border: 1px solid rgba(17, 18, 16, 0.12);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.card-surface:hover {
+    border-color: rgba(17, 18, 16, 0.85);
+    background: #FFFFFF;
 }
 
-.timeline-line::before {
-    content: '';
-    position: absolute;
-    left: 11px;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background: linear-gradient(to bottom, #10B981, #1F2433);
+.admin-card {
+    background: #12141D;
+    border: 1px solid #1F2433;
+    border-radius: 1rem;
 }
 
 @layer base {

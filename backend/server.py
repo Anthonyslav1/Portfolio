@@ -1,22 +1,22 @@
-from fastapi import FastAPI, APIRouter
 from dotenv import load_dotenv
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / '.env')
+
+from fastapi import FastAPI, APIRouter, Depends, HTTPException
 from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
-from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 
-
-ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
-
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+from database import db, client
+from auth import router as auth_router, seed_admin, get_current_admin
+from blog import public_router as journal_router, admin_router as journal_admin_router, seed_starter_post
+from emailer import notify_contact_message
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
@@ -53,11 +53,16 @@ async def create_contact_message(input: ContactMessageCreate):
     doc = msg.model_dump()
     doc["created_at"] = doc["created_at"].isoformat()
     await db.contact_messages.insert_one(doc)
+    try:
+        await notify_contact_message(name=msg.name, email=msg.email, subject=msg.subject,
+                                     interest=msg.interest, message=msg.message)
+    except Exception as e:
+        logging.getLogger(__name__).error(f"Email notify failed: {e}")
     return msg
 
 
 @api_router.get("/contact", response_model=List[ContactMessage])
-async def list_contact_messages():
+async def list_contact_messages(admin=Depends(get_current_admin)):
     docs = await db.contact_messages.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
     for d in docs:
         if isinstance(d.get("created_at"), str):
@@ -65,7 +70,18 @@ async def list_contact_messages():
     return docs
 
 
+@api_router.delete("/contact/{message_id}")
+async def delete_contact_message(message_id: str, admin=Depends(get_current_admin)):
+    res = await db.contact_messages.delete_one({"id": message_id})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Message not found")
+    return {"deleted": True}
+
+
 app.include_router(api_router)
+app.include_router(auth_router, prefix="/api")
+app.include_router(journal_router, prefix="/api")
+app.include_router(journal_admin_router, prefix="/api")
 
 app.add_middleware(
     CORSMiddleware,
@@ -80,6 +96,15 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+
+@app.on_event("startup")
+async def startup():
+    await db.users.create_index("email", unique=True)
+    await db.login_attempts.create_index("identifier")
+    await db.journal_posts.create_index("slug", unique=True)
+    await seed_admin()
+    await seed_starter_post()
 
 
 @app.on_event("shutdown")

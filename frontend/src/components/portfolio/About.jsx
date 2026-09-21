@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { STATS } from "@/data/content";
+import { Portrait } from "@/components/portfolio/Portrait";
 
 const Counter = ({ value, prefix = "", suffix = "" }) => {
   const ref = useRef(null);
@@ -38,7 +39,7 @@ export const About = () => {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
         >
-          <span className="eyebrow-badge">About</span>
+          <span className="eyebrow-badge">Chapter 01 · About</span>
           <h2 className="font-display mt-6 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white max-w-2xl">
             Engineer. Consultant. Startup operator.
           </h2>
@@ -53,9 +54,10 @@ export const About = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             <div className="flex items-center gap-5">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-display font-extrabold text-2xl text-emerald-400">
-                AN
-              </div>
+              <Portrait
+                imgClassName="w-16 h-16 rounded-2xl object-cover border border-emerald-500/30"
+                fallbackClassName="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-display font-extrabold text-2xl text-emerald-400"
+              />
               <div>
                 <p className="font-display font-semibold text-lg text-slate-100">Anthony Nweke</p>
                 <p className="font-mono2 text-xs text-slate-500">@anthonyslav1 · Enugu, Nigeria</p>
@@ -73,6 +75,18 @@ export const About = () => {
             <p className="mt-6 font-mono2 text-sm text-emerald-400 border-l-2 border-emerald-500 pl-4">
               "Architecture is trust executed at scale."
             </p>
+            <div data-testid="about-manifesto" className="mt-8 pt-6 border-t border-[#1F2433] space-y-4">
+              {[
+                ["01", "Build systems people can trust."],
+                ["02", "Ship in the open."],
+                ["03", "Lift the ecosystem as you climb."],
+              ].map(([n, line]) => (
+                <div key={n} className="flex items-baseline gap-4">
+                  <span className="font-mono2 text-xs text-emerald-500">{n}</span>
+                  <p className="font-display text-base text-slate-200">{line}</p>
+                </div>
+              ))}
+            </div>
           </motion.div>
           <div className="lg:col-span-2 grid grid-cols-2 gap-6">
             {STATS.map((s, i) => (

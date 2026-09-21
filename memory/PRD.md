@@ -28,15 +28,21 @@ User is building a personal website for Anthony Nweke (aka "Anthony TheStartupGu
 - Contact API `/api/contact` (POST + GET list) with email validation; verified e2e with toast
 - Social links: LinkedIn, X, GitHub, Farcaster (@anthonyslav1)
 
+## Implemented (2026-09-21)
+- Real headshot (provided by Anthony via Google Drive) in hero portrait frame + about card, with AN monogram fallback
+- Email alerts: every contact-form enquiry emails anthony.nweke2002@gmail.com via Emergent managed email (Resend playbook, guardrail gate, non-blocking)
+- Startup Journal: public section + /journal/:slug pages; one seeded placeholder post
+- Private admin at /admin (JWT cookie auth, bcrypt, brute-force lockout): message inbox (list/delete) + journal editor (create/edit/publish/delete)
+- GET /api/contact now admin-only (401 public)
+- Award-level motion pass: kinetic masked line-reveal hero, 3D mouse-tilt portrait with clip reveal + spotlight, slow editorial marquee, numbered chapter eyebrows (01–08), manifesto lines, Lenis momentum scrolling with anchor offset
+
 ## Backlog
-- P0: Real headshot photo (monogram "AN" placeholder in use); Anthony-approved bio copy
-- P1: Blog/journal section for TheStartupGuide content
-- P1: Email notification on contact form submission (Resend managed integration)
-- P2: Admin view for contact messages (currently GET /api/contact is unauthenticated — restrict or remove before production)
+- P1: Anthony-approved bio copy review
 - P2: Confirm whether to publish Telegram @slav4all / WhatsApp contact
 - P2: Custom domain + SEO meta/OG images
+- P2: Rich-text/Markdown rendering for journal posts
 
 ## Next Tasks
-1. Swap monogram for real portrait once provided
-2. Add Resend email notification for contact inquiries
-3. Lock down GET /api/contact
+1. Anthony logs into /admin and publishes his first real journal essay
+2. Custom domain + OG meta tags
+3. Password reset flow (forgot-password endpoint exists in playbook, not built)

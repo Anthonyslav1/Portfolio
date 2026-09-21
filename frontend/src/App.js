@@ -1,27 +1,38 @@
+import { useEffect } from "react";
 import "@/App.css";
+import Lenis from "lenis";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/context/AuthContext";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
+import { Marquee } from "@/components/portfolio/Marquee";
 import { About } from "@/components/portfolio/About";
 import { Timeline } from "@/components/portfolio/Timeline";
 import { OriginTrace } from "@/components/portfolio/OriginTrace";
 import { Projects } from "@/components/portfolio/Projects";
 import { StartupGuide } from "@/components/portfolio/StartupGuide";
+import { JournalSection } from "@/components/portfolio/JournalSection";
 import { Speaking } from "@/components/portfolio/Speaking";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
+import JournalPost from "@/components/portfolio/JournalPost";
+import AdminLogin from "@/components/admin/AdminLogin";
+import AdminDashboard from "@/components/admin/AdminDashboard";
+import { ProtectedRoute } from "@/components/admin/ProtectedRoute";
 
 const Home = () => (
   <>
     <Navbar />
     <main>
       <Hero />
+      <Marquee />
       <About />
       <Timeline />
       <OriginTrace />
       <Projects />
       <StartupGuide />
+      <JournalSection />
       <Speaking />
       <Contact />
     </main>
@@ -30,12 +41,22 @@ const Home = () => (
 );
 
 function App() {
+  useEffect(() => {
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.09, anchors: { offset: -80 } });
+    return () => lenis.destroy();
+  }, []);
+
   return (
     <div className="App">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
+        <AuthProvider>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/journal/:slug" element={<JournalPost />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+          </Routes>
+        </AuthProvider>
       </BrowserRouter>
       <Toaster theme="dark" position="bottom-right" />
     </div>

@@ -19,7 +19,7 @@ export const StartupGuide = () => {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
         >
-          <span className="eyebrow-badge">Creator Brand</span>
+          <span className="eyebrow-badge">Chapter 05 · Creator Brand</span>
           <h2 className="font-display mt-6 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white max-w-2xl">
             Anthony <span className="text-emerald-400">TheStartupGuide</span>
           </h2>

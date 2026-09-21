@@ -17,7 +17,7 @@ export const Speaking = () => {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
         >
-          <span className="eyebrow-badge">Speaking &amp; Ecosystem</span>
+          <span className="eyebrow-badge">Chapter 07 · Speaking &amp; Ecosystem</span>
           <h2 className="font-display mt-6 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
             In the rooms where it happens
           </h2>

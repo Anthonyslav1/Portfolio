@@ -7,6 +7,7 @@ const LINKS = [
   { id: "nav-link-origintrace", label: "OriginTrace", href: "#origintrace" },
   { id: "nav-link-projects", label: "Projects", href: "#projects" },
   { id: "nav-link-brand", label: "Educator", href: "#brand" },
+  { id: "nav-link-journal", label: "Journal", href: "#journal" },
   { id: "nav-link-speaking", label: "Ecosystem", href: "#speaking" },
   { id: "nav-link-contact", label: "Contact", href: "#contact" },
 ];

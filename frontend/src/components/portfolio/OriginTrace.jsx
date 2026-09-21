@@ -18,7 +18,7 @@ export const OriginTrace = () => {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
         >
-          <span className="eyebrow-badge">Current Venture</span>
+          <span className="eyebrow-badge">Chapter 03 · Current Venture</span>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">

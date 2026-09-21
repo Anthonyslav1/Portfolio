@@ -14,7 +14,7 @@ export const Projects = () => {
           className="flex flex-wrap items-end justify-between gap-6"
         >
           <div>
-            <span className="eyebrow-badge">Open Source</span>
+            <span className="eyebrow-badge">Chapter 04 · Open Source</span>
             <h2 className="font-display mt-6 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
               Selected GitHub work
             </h2>

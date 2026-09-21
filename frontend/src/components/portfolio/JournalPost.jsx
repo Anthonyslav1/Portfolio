@@ -1,8 +1,42 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { ArrowLeft } from "lucide-react";
 import { API } from "@/context/AuthContext";
+
+const MD = {
+  p: ({ children }) => <p className="text-base text-[#52544E] leading-relaxed">{children}</p>,
+  h2: ({ children }) => <h2 className="font-display text-3xl text-[#111210] mt-12 tracking-tight">{children}</h2>,
+  h3: ({ children }) => <h3 className="font-display text-2xl text-[#111210] mt-10 tracking-tight">{children}</h3>,
+  a: ({ children, href }) => (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-[#D95232] underline underline-offset-4 decoration-[#D95232]/40 hover:decoration-[#D95232]">
+      {children}
+    </a>
+  ),
+  ul: ({ children }) => <ul className="space-y-2 list-none">{children}</ul>,
+  ol: ({ children }) => <ol className="space-y-2 list-decimal list-inside text-[#52544E]">{children}</ol>,
+  li: ({ children }) => (
+    <li className="text-base text-[#52544E] leading-relaxed flex gap-3">
+      <span className="font-mono2 text-[#D95232] shrink-0">—</span>
+      <span>{children}</span>
+    </li>
+  ),
+  blockquote: ({ children }) => (
+    <blockquote className="border-l-2 border-[#D95232] pl-5 font-display text-xl text-[#111210] italic">{children}</blockquote>
+  ),
+  pre: ({ children }) => (
+    <pre className="bg-[#141513] text-[#F5F2EB] p-6 overflow-x-auto font-mono2 text-sm leading-relaxed border border-neutral-900/20">{children}</pre>
+  ),
+  code: ({ inline, children }) =>
+    inline ? (
+      <code className="font-mono2 text-sm text-[#D95232] bg-neutral-900/5 border border-neutral-900/10 px-1.5 py-0.5">{children}</code>
+    ) : (
+      <code className="font-mono2">{children}</code>
+    ),
+  hr: () => <hr className="border-neutral-900/10" />,
+};
 
 export default function JournalPost() {
   const { slug } = useParams();
@@ -49,11 +83,9 @@ export default function JournalPost() {
               ))}
             </div>
             <div className="mt-12 space-y-7 border-t border-neutral-900/10 pt-12">
-              {post.content.split(/\n{2,}/).map((para, i) => (
-                <p key={i} className={`leading-relaxed ${i === 0 ? "font-display text-xl sm:text-2xl text-[#111210] leading-snug" : "text-base text-[#52544E]"}`}>
-                  {para}
-                </p>
-              ))}
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={MD}>
+                {post.content}
+              </ReactMarkdown>
             </div>
             <p className="mt-14 font-mono2 text-[11px] uppercase tracking-[0.25em] text-[#83867D] border-t border-neutral-900/10 pt-6">
               Filed by Anthony Nweke — The Startup Guide

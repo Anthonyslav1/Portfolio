@@ -1,0 +1,7 @@
+{
+  "title": "Markdown Render Test (Delete Me)",
+  "excerpt": "Temporary post verifying code blocks render.",
+  "tags": ["test"],
+  "published": true,
+  "content": "Verifying the renderer.\n\n## A Heading\n\nInline `address` code and a block:\n\n```solidity\n// SPDX-License-Identifier: MIT\ncontract FarmProof {\n    function verify(bytes32 plotHash) external pure returns (bool) {\n        return plotHash != bytes32(0);\n    }\n}\n```\n\n> Architecture is trust, executed at scale.\n\n- First point\n- Second point"
+}

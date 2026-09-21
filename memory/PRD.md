@@ -44,13 +44,18 @@ User is building a personal website for Anthony Nweke (aka "Anthony TheStartupGu
 - Forgot-password flow: /admin/forgot-password emails a 1-hour single-use reset link to ADMIN_EMAIL; /admin/reset-password sets new password; verified end-to-end incl. token single-use (400 on reuse)
 - Admin pages keep a self-contained dark theme (admin-card class)
 
+## Implemented (2026-09-21, v2.1)
+- Journal now renders full Markdown (react-markdown + remark-gfm): headings, code blocks (dark ink panels), inline code, quotes, lists, links — verified with a temp post that was deleted after
+- Admin pages restyled to the paper editorial theme (login, dashboard, forgot/reset password)
+- Agent/AI search optimization: JSON-LD Person schema in index.html, robots.txt (allow all, disallow /admin), sitemap.xml, llms.txt with key facts and profile links
+
 ## Backlog
-- P1: Custom domain (anthonynweke.com) — user must own domain; deploy app, then point DNS A/CNAME records at the deployment; update APP_URL + og:url/og:image to the domain
-- P1: Anthony-approved bio copy review
+- P1: Custom domain (anthonynweke.com) — user must register domain; deploy app, then point DNS records; update APP_URL + og:url/og:image + sitemap/robots/llms URLs to the domain
+- P1: Anthony reviews/personalizes the first article in /admin
 - P2: Confirm whether to publish Telegram @slav4all / WhatsApp contact
-- P2: Rich-text/Markdown rendering for journal posts
 
 ## Next Tasks
-1. Deploy + connect custom domain (needs the domain registered)
-2. Anthony reviews/edits the first article in /admin
-3. Restyle admin pages to paper theme for full cohesion
+1. Deployment IN PROGRESS (50 ECU confirmed 2026-09-21); live URL pending from deployer
+2. Custom domain: anthonynweke.com NOT yet registered — user to purchase, then point DNS at deployment; afterwards update APP_URL, og:url/og:image, sitemap.xml, robots.txt, llms.txt to the domain
+3. Anthony polishes the first article in /admin
+4. Auto-generate sitemap entries for future journal posts

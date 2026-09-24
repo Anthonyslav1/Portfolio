@@ -56,6 +56,8 @@ User is building a personal website for Anthony Nweke (aka "Anthony TheStartupGu
 
 ## Next Tasks
 1. Deployment IN PROGRESS (50 ECU confirmed 2026-09-21); live URL pending from deployer
-2. Custom domain: anthonynweke.com NOT yet registered — user to purchase, then point DNS at deployment; afterwards update APP_URL, og:url/og:image, sitemap.xml, robots.txt, llms.txt to the domain
-3. Anthony polishes the first article in /admin
-4. Auto-generate sitemap entries for future journal posts
+2. Custom domain: DROPPED by user (2026-09-21) — anthonynweke.com taken, user chose "none"
+3. DONE: auto-updating sitemap — /api/sitemap.xml generated from published posts (declared in robots.txt); static sitemap removed
+4. DONE: first Markdown Web3 tutorial published — "Anchoring Farm Origin On-Chain: A Solidity Walkthrough" (verified rendering: code blocks, headings, lists, quotes)
+5. NOTE: platform injects APP_URL env (canonical preview URL); crawler-facing files use it
+6. Anthony polishes articles in /admin

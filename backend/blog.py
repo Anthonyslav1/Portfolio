@@ -108,3 +108,32 @@ async def seed_starter_post():
         "created_at": now,
         "updated_at": now,
     })
+
+
+sitemap_router = APIRouter()
+
+
+@sitemap_router.get("/sitemap.xml")
+async def dynamic_sitemap():
+    import os
+    from fastapi.responses import Response
+
+    base = os.environ.get("APP_URL", "").rstrip("/")
+    posts = await db.journal_posts.find({"published": True}, {"_id": 0, "slug": 1, "updated_at": 1}).to_list(500)
+    urls = [f'  <url><loc>{base}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>']
+    for p in posts:
+        ua = p.get("updated_at")
+        lastmod = ""
+        if ua:
+            d = ua[:10] if isinstance(ua, str) else ua.date().isoformat()
+            lastmod = f"<lastmod>{d}</lastmod>"
+        urls.append(
+            f'  <url><loc>{base}/journal/{p["slug"]}</loc>{lastmod}<changefreq>monthly</changefreq><priority>0.8</priority></url>'
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>"
+    )
+    return Response(content=xml, media_type="application/xml")

@@ -82,6 +82,8 @@ app.include_router(api_router)
 app.include_router(auth_router, prefix="/api")
 app.include_router(journal_router, prefix="/api")
 app.include_router(journal_admin_router, prefix="/api")
+from blog import sitemap_router
+app.include_router(sitemap_router, prefix="/api")
 
 app.add_middleware(
     CORSMiddleware,

@@ -55,8 +55,10 @@ User is building a personal website for Anthony Nweke (aka "Anthony TheStartupGu
 - P2: Confirm whether to publish Telegram @slav4all / WhatsApp contact
 
 ## Next Tasks
-1. Deployment IN PROGRESS (50 ECU confirmed 2026-09-21); live URL pending from deployer
-2. Custom domain: DROPPED by user (2026-09-21) — anthonynweke.com taken, user chose "none"
+1. LIVE: https://fraud-481.emergent.host (first deploy clean 2026-09-21; redeploy queued to ship dynamic sitemap + canonical URL updates — code-only, data intact)
+2. Tutorial republished directly to live DB (deploy snapshot predated it); live journal = 2 posts
+3. GitHub: repo initialized locally (124 files, .env excluded); push via "Save to GitHub" UI or user provides repo URL + token
+4. NOTE: production .emergent.host URL keeps the "fraud-481" job slug; only a custom domain would change it (user declined)
 3. DONE: auto-updating sitemap — /api/sitemap.xml generated from published posts (declared in robots.txt); static sitemap removed
 4. DONE: first Markdown Web3 tutorial published — "Anchoring Farm Origin On-Chain: A Solidity Walkthrough" (verified rendering: code blocks, headings, lists, quotes)
 5. NOTE: platform injects APP_URL env (canonical preview URL); crawler-facing files use it

@@ -4,7 +4,7 @@ import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft } from "lucide-react";
-import { API } from "@/context/AuthContext";
+import { API, STATIC_SITE } from "@/context/AuthContext";
 
 const MD = {
   p: ({ children }) => <p className="text-base text-[#52544E] leading-relaxed">{children}</p>,
@@ -44,6 +44,17 @@ export default function JournalPost() {
   const [missing, setMissing] = useState(false);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+    setMissing(false);
+    setPost(null);
+    if (STATIC_SITE) {
+      axios.get("/journal.json").then(({ data }) => {
+        const entry = data.find((item) => item.slug === slug);
+        if (entry) setPost(entry);
+        else setMissing(true);
+      }).catch(() => setMissing(true));
+      return;
+    }
     axios
       .get(`${API}/journal/${slug}`)
       .then((r) => setPost(r.data))
@@ -57,7 +68,7 @@ export default function JournalPost() {
           <Link to="/" data-testid="journal-post-brand" className="font-display text-2xl text-[#111210]">
             Anthony Nweke<span className="text-[#D95232]">.</span>
           </Link>
-          <Link to="/" data-testid="journal-post-back-link" className="inline-flex items-center gap-2 font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#52544E] hover:text-[#D95232] transition-colors">
+          <Link to="/#journal" data-testid="journal-post-back-link" className="inline-flex items-center gap-2 font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#52544E] hover:text-[#D95232] transition-colors">
             <ArrowLeft size={14} /> All Dispatches
           </Link>
         </div>
@@ -70,7 +81,7 @@ export default function JournalPost() {
         {post && (
           <article data-testid="journal-post-article">
             <span className="font-mono2 text-xs uppercase tracking-[0.25em] text-[#D95232]">
-              {new Date(post.created_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+              {post.created_at ? new Date(post.created_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : post.category}
             </span>
             <h1 className="font-display mt-4 text-4xl sm:text-5xl tracking-tight text-[#111210] leading-[1.05]">
               {post.title}

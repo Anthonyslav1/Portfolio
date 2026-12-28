@@ -22,7 +22,7 @@ export const Navbar = () => {
             NGA // 06.52°N
           </span>
         </a>
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden xl:flex items-center gap-7">
           {LINKS.map((l) => (
             <a key={l.id} data-testid={l.id} href={l.href} className="text-sm text-[#52544E] hover:text-[#111210] transition-colors">
               <span className="font-mono2 text-[10px] text-[#D95232] mr-1.5">{l.num}.</span>
@@ -34,16 +34,16 @@ export const Navbar = () => {
             href="#contact"
             className="group inline-flex items-center gap-2 font-mono2 text-[11px] uppercase tracking-[0.2em] px-5 py-3 bg-[#D95232] text-white hover:bg-[#C24224] transition-colors"
           >
-            Initiate Dispatch
+            Get in touch
             <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </nav>
-        <button data-testid="nav-mobile-menu-button" className="lg:hidden text-[#111210]" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+        <button data-testid="nav-mobile-menu-button" className="xl:hidden text-[#111210]" onClick={() => setOpen(!open)} aria-label="Toggle menu">
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
       {open && (
-        <nav className="lg:hidden border-t border-neutral-900/10 bg-[#F5F2EB] px-6 py-6 flex flex-col gap-5">
+        <nav className="xl:hidden border-t border-neutral-900/10 bg-[#F5F2EB] px-6 py-6 flex flex-col gap-5">
           {LINKS.map((l) => (
             <a key={l.id} data-testid={`${l.id}-mobile`} href={l.href} onClick={() => setOpen(false)} className="font-display text-3xl text-[#111210]">
               <span className="font-mono2 text-sm text-[#D95232] mr-3">{l.num}.</span>

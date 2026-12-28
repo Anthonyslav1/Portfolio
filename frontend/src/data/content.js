@@ -1,3 +1,5 @@
+import repositories from "./repositories.json";
+
 export const SOCIALS = {
   linkedin: "https://www.linkedin.com/in/anthonyslav1",
   x: "https://x.com/anthonyslav1",
@@ -7,7 +9,7 @@ export const SOCIALS = {
 
 export const STATS = [
   { id: "stat-years", value: 5, suffix: "+", label: "Years Building" },
-  { id: "stat-repos", value: 38, suffix: "", label: "GitHub Repositories" },
+  { id: "stat-repos", value: repositories.length, suffix: "", label: "GitHub Repositories" },
   { id: "stat-volume", prefix: "$", value: 100, suffix: "k+", label: "Trading Systems Volume" },
   { id: "stat-users", value: 32, suffix: "k", label: "Peak Concurrent Users" },
 ];
@@ -64,6 +66,11 @@ export const TIMELINE = [
     ],
   },
 ];
+
+export const AGENT_CONTROL = {
+  repo: "https://github.com/Anthonyslav1/agent_ctrl",
+  release: "https://github.com/Anthonyslav1/agent_ctrl/releases/tag/v0.1.0",
+};
 
 export const PROJECTS = [
   {

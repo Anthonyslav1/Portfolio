@@ -1,0 +1,11 @@
+backend/
+.emergent/
+.git/
+memory/
+plan/
+*.md
+tests/
+test_reports/
+frontend/build/
+frontend/node_modules/
+**/.env*

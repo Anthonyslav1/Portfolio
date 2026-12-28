@@ -3,7 +3,8 @@ import axios from "axios";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { Loader2, Send } from "lucide-react";
-import { API } from "@/context/AuthContext";
+import { SOCIALS } from "@/data/content";
+import { API, STATIC_SITE } from "@/context/AuthContext";
 
 const INTERESTS = ["Partnership / Business", "Speaking / Events", "Consulting", "Press / Media", "Other"];
 
@@ -45,8 +46,7 @@ export const Contact = () => {
             Let's build something that ships
           </h2>
           <p className="mt-5 text-base text-[#52544E] leading-relaxed max-w-md">
-            Partnerships, speaking invitations, consulting on blockchain systems, or just a conversation about African
-            tech — the dispatch line is open.
+            For partnerships, speaking invitations or feedback on Agent Control, reach me on LinkedIn or X.
           </p>
           <div className="mt-10 space-y-3">
             <p className="font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#83867D]">Base — Lagos / Abuja, Nigeria · Global Remote</p>
@@ -54,6 +54,17 @@ export const Contact = () => {
           </div>
         </motion.div>
 
+        {STATIC_SITE ? (
+          <div className="lg:col-span-7 self-center border-t border-neutral-900/20">
+            {[["LinkedIn", SOCIALS.linkedin], ["X", SOCIALS.x]].map(([name, href]) => (
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer"
+                className="flex justify-between gap-3 items-center py-6 border-b border-neutral-900/20 text-[#111210] hover:text-[#AC381F]">
+                <span className="font-display text-3xl">{name}</span>
+                <span className="font-mono2 text-sm">@anthonyslav1 ↗</span>
+              </a>
+            ))}
+          </div>
+        ) : (
         <motion.form
           data-testid="contact-form"
           onSubmit={submit}
@@ -94,6 +105,7 @@ export const Contact = () => {
             {loading ? "Sending..." : "Send Dispatch"}
           </button>
         </motion.form>
+        )}
       </div>
     </section>
   );

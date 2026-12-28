@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://3acca2a1-6840-4d93-881b-8fd35c8c4fc6.preview.emergentagent.com/api/sitemap.xml
+Sitemap: %REACT_APP_SITE_URL%/sitemap.xml

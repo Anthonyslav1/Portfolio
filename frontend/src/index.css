@@ -123,3 +123,11 @@ html.lenis body {
         border-left-color: inherit;
     }
 }
+
+section[id], #agent-control {
+    scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-marquee, .animate-pulse { animation: none; }
+}

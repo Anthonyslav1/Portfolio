@@ -1,6 +1,7 @@
 // craco.config.js
 const path = require("path");
 require("dotenv").config();
+process.env.REACT_APP_SITE_URL ??= process.env.APP_URL || "";
 
 // Check if we're in development/preview mode (not production build)
 // Craco sets NODE_ENV=development for start, NODE_ENV=production for build
@@ -109,6 +110,11 @@ let webpackConfig = {
       '@': path.resolve(__dirname, 'src'),
     },
     configure: (webpackConfig) => {
+      if (process.env.PORTFOLIO_SERIAL_BUILD === "1") {
+        for (const minimizer of webpackConfig.optimization.minimizer || []) {
+          if (minimizer?.options && "parallel" in minimizer.options) minimizer.options.parallel = false;
+        }
+      }
 
       // Add ignored patterns to reduce watched directories
         webpackConfig.watchOptions = {

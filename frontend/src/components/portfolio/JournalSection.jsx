@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { motion } from "framer-motion";
 import { PenLine, ArrowUpRight } from "lucide-react";
-import { API } from "@/context/AuthContext";
+import { API, STATIC_SITE } from "@/context/AuthContext";
 
 const readTime = (content) => Math.max(1, Math.round((content || "").split(/\s+/).length / 200));
 
@@ -11,7 +11,7 @@ export const JournalSection = () => {
   const [posts, setPosts] = useState(null);
 
   useEffect(() => {
-    axios.get(`${API}/journal`).then((r) => setPosts(r.data)).catch(() => setPosts([]));
+    axios.get(STATIC_SITE ? "/journal.json" : `${API}/journal`).then((r) => setPosts(r.data)).catch(() => setPosts([]));
   }, []);
 
   return (
@@ -55,7 +55,7 @@ export const JournalSection = () => {
               >
                 <div className="sm:col-span-3">
                   <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">
-                    {new Date(p.created_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+                    {p.created_at ? new Date(p.created_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : p.category}
                   </p>
                   <p className="mt-1 font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#83867D]">
                     {readTime(p.content)} min read

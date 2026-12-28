@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import axios from "axios";
 
+export const STATIC_SITE = process.env.REACT_APP_STATIC_PORTFOLIO === "true";
 export const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const AuthContext = createContext(null);
@@ -9,6 +10,10 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
+    if (STATIC_SITE) {
+      setUser(false);
+      return;
+    }
     axios
       .get(`${API}/auth/me`, { withCredentials: true })
       .then((r) => setUser(r.data))

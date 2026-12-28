@@ -16,7 +16,7 @@ const FarcasterIcon = ({ size = 16 }) => (
   </svg>
 );
 
-const TECH = ["Solidity", "TypeScript", "Python", "Java", "Kotlin", "React", "Smart Contracts", "Agri-Traceability"];
+const TECH = ["AI Agents", "Solidity", "TypeScript", "Python", "Java", "Kotlin", "React", "Smart Contracts", "Agri-Traceability"];
 
 const SOCIAL_LINKS = [
   { id: "social-x", href: SOCIALS.x, label: "X", icon: <XIcon /> },
@@ -124,7 +124,7 @@ export const Hero = () => {
             <FadeUp delay={0.1}>
               <span data-testid="hero-status-badge" className="stamp">
                 <span className="w-1.5 h-1.5 bg-[#D95232] animate-pulse" />
-                Dispatch Nº 001 — Enugu, Nigeria
+                Dispatch Nº 002 — Enugu, Nigeria
               </span>
             </FadeUp>
             <h1 data-testid="hero-title-name" className="font-display mt-8 text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[0.95] text-[#111210]">
@@ -136,17 +136,17 @@ export const Hero = () => {
             </h1>
             <FadeUp delay={0.75}>
               <p data-testid="hero-subtitle-role" className="mt-8 text-lg sm:text-xl font-light text-[#52544E] leading-relaxed max-w-xl">
-                Building sovereign agritech compliance infrastructure and high-concurrency trading systems across
-                emerging markets — and writing the field notes as <span className="font-normal text-[#111210]">Anthony TheStartupGuide</span>.
+                I build tools for developers and traceability systems for African exporters. My latest project,{" "}
+                <a className="text-[#AC381F] font-medium underline underline-offset-4" href="#agent-control">Agent Control</a>, helps developers manage AI coding agents.
               </p>
             </FadeUp>
             <FadeUp delay={0.9} className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 data-testid="hero-cta-explore"
-                href="#origintrace"
-                className="group inline-flex items-center gap-2 px-7 py-4 bg-[#D95232] text-white font-mono2 text-xs uppercase tracking-[0.2em] hover:bg-[#C24224] transition-colors"
+                href="#agent-control"
+                className="group inline-flex items-center gap-2 px-7 py-4 bg-[#B63D22] text-white font-mono2 text-xs uppercase tracking-[0.2em] hover:bg-[#C24224] transition-colors"
               >
-                Explore Ventures
+                Explore Agent Control
                 <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <a

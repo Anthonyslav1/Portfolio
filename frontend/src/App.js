@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import "@/App.css";
 import Lenis from "lenis";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
-import { AuthProvider } from "@/context/AuthContext";
+import { AuthProvider, STATIC_SITE } from "@/context/AuthContext";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
@@ -23,7 +23,14 @@ import ForgotPassword from "@/components/admin/ForgotPassword";
 import ResetPassword from "@/components/admin/ResetPassword";
 import { ProtectedRoute } from "@/components/admin/ProtectedRoute";
 
-const Home = () => (
+function Home() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
+  return (
   <>
     <Navbar />
     <main>
@@ -40,10 +47,12 @@ const Home = () => (
     </main>
     <Footer />
   </>
-);
+  );
+}
 
 function App() {
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.09, anchors: { offset: -80 } });
     return () => lenis.destroy();
   }, []);
@@ -55,10 +64,13 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/journal/:slug" element={<JournalPost />} />
+            {!STATIC_SITE && (<>
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/forgot-password" element={<ForgotPassword />} />
             <Route path="/admin/reset-password" element={<ResetPassword />} />
             <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+            </>)}
+            <Route path="*" element={<Home />} />
           </Routes>
         </AuthProvider>
       </BrowserRouter>

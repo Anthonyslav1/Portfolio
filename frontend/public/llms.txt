@@ -2,18 +2,21 @@
 
 > Anthony Nweke (aka "Anthony TheStartupGuide", handle @anthonyslav1) is a Nigerian computer engineer and blockchain builder. He is the COO of OriginTrace, an agri-traceability and export-compliance company helping African exporters meet EU/US/UK/China/UAE regulations with blockchain-verified proof of origin.
 
+## Latest project
+- Agent Control brings coding agents together on Windows desktop and CLI with a VS Code viewer. https://github.com/Anthonyslav1/agent_ctrl/releases/tag/v0.1.0
+
 ## Key facts
 - Role: Chief Operating Officer, OriginTrace (https://origintrace.trade), since February 2026
 - Based: Enugu / Lagos / Abuja, Nigeria — global remote
-- Experience: 5+ years building blockchain systems; 38 public GitHub repositories; trading systems handling ~$100k volume and 32,000 concurrent users
+- Experience: 5+ years building blockchain systems; %REPO_COUNT% public GitHub repositories; trading systems handling ~$100k volume and 32,000 concurrent users
 - Previous roles: Dev Lead at Esusu Inc (decentralized community savings on Celo), Blockchain Consultant at Nanocodes Programming Limited, Blockchain Lead at RETHINK TECH LTD
 - Educator brand: Anthony TheStartupGuide — Web3 tutorials, startup execution, tokenomics
 - Ecosystem: GITEX AI Nigeria exhibitor (Hall 5, Booth S074), Founder Dojo Imo participant, sessions with Nigeria's Ministry of Digital Economy & E-Government
 
 ## Pages
-- Home / portfolio: https://3acca2a1-6840-4d93-881b-8fd35c8c4fc6.preview.emergentagent.com/
-- Journal (essays): https://3acca2a1-6840-4d93-881b-8fd35c8c4fc6.preview.emergentagent.com/#journal
-- First essay — "Trust Is the Real Infrastructure": https://3acca2a1-6840-4d93-881b-8fd35c8c4fc6.preview.emergentagent.com/journal/trust-is-the-real-infrastructure
+- Home / portfolio: %REACT_APP_SITE_URL%/
+- Journal (essays): %REACT_APP_SITE_URL%/#journal
+- First essay — "Trust Is the Real Infrastructure": %REACT_APP_SITE_URL%/journal/trust-is-the-real-infrastructure
 
 ## Profiles
 - LinkedIn: https://www.linkedin.com/in/anthonyslav1
@@ -22,4 +25,4 @@
 - Farcaster: https://farcaster.xyz/anthonyslav1
 
 ## Contact
-Use the contact form on the home page; messages reach Anthony directly.
+Reach Anthony on LinkedIn or X.

@@ -1,7 +1,49 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
 import { API, formatApiErrorDetail } from "@/context/AuthContext";
+
+export function EmailSettings({ owner }) {
+  const [connected, setConnected] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    axios.get(API + "/admin/alerts").then(({ data }) => setConnected(data.configured))
+      .catch(() => toast.error("Could not check email settings."));
+  }, []);
+  const save = async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const endpoint = form.elements.endpoint.value.trim();
+    setBusy(true);
+    try {
+      await axios.put(API + "/admin/alerts", { endpoint });
+      form.reset();
+      setConnected(true);
+      toast.success("Email settings saved. Submit a test message to verify delivery.");
+    } catch (err) {
+      toast.error(formatApiErrorDetail(err.response?.data?.detail));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return <details className="text-sm text-[#52544E]">
+    <summary className="cursor-pointer font-medium text-[#111210]">Email alerts
+      {connected === false ? " · Setup needed" : connected ? " · Configured" : ""}
+    </summary>
+    <p className="mt-3">Alerts go to {owner}. Visitor details stay in the dashboard.</p>
+    <ol className="list-decimal ml-5 my-3 space-y-2">
+      <li>Sign in to <a className="underline" href="https://script.google.com/home" target="_blank" rel="noreferrer">Google Apps Script</a> as {owner} and create a project.</li>
+      <li>Replace the starter code with <a className="underline" href="/portfolio-alerts.gs" download>the portfolio script</a> and save.</li>
+      <li>Choose Deploy → New deployment → Web app. Execute as yourself and allow Anyone to call the app. Only a valid, single-use portfolio receipt can trigger an alert.</li>
+      <li>Authorize Google, copy the web app URL and paste it below.</li>
+    </ol>
+    <form onSubmit={save} className="flex flex-wrap gap-3">
+      <input name="endpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec"
+        required aria-label="Google web app URL" autoComplete="off" className="p-3 flex-1 min-w-0 border bg-white" />
+      <button disabled={busy} className="bg-[#AC381F] text-white px-4 py-2">Save email settings</button>
+    </form>
+  </details>;
+}
 
 export function ImportMessages({ refresh }) {
   const [review, setReview] = useState(null);
@@ -69,7 +111,7 @@ export function AlertStatus({ message, refresh }) {
   </p>;
   if (!message.alert) return null;
   const { status, at } = message.alert;
-  const pending = status === "pending" && Date.now() - at < 60000;
+  const pending = ["sending", "pending"].includes(status) && Date.now() - at < 90000;
   const accepted = status === "accepted";
   const retry = async () => {
     setBusy(true);
@@ -86,7 +128,7 @@ export function AlertStatus({ message, refresh }) {
   return <div className="mt-4 flex flex-wrap items-center gap-3 text-xs">
     <span className={accepted || pending ? "text-[#52544E]" : "text-[#AC381F]"}>
       {accepted ? "Email alert accepted by provider" : pending ? "Sending email alert" :
-        status === "activation" ? "Check your inbox for the FormSubmit activation email." : "Email delivery unconfirmed."}
+        status === "unconfigured" ? "Set up email alerts to send this notification." : "Email delivery unconfirmed."}
     </span>
     {!accepted && !pending && <button disabled={busy} className="underline" onClick={retry}>Retry alert</button>}
   </div>;

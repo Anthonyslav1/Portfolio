@@ -4,7 +4,7 @@ import { sessionId, authenticated, authAction } from "./auth.mjs";
 import { digest } from "./credentials.mjs";
 import { journal, editJournal, text, sitemap } from "./journal.mjs";
 import { importContacts } from "./import-contacts.mjs";
-import { queued, retryAlert, scheduleAlert } from "./notifications.mjs";
+import { claim, connectAlerts, ticket, retryAlert, scheduleAlert } from "./notifications.mjs";
 
 const inbox = "inbox.json";
 const empty = { messages: [], recent: [] };
@@ -13,8 +13,9 @@ async function receive(db, body, client, mail) {
   if (body.website) throw new HttpError(400, "Please leave the website field empty.");
   const email = text(body.email, "Email", 5, 254);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, "Enter a valid email address.");
+  const notice = mail && ticket();
   const message = {
-    ...(mail && { alert: queued() }),
+    ...(notice && { alert: notice.alert }),
     id: randomUUID(), created_at: new Date().toISOString(), email,
     name: text(body.name, "Name", 2, 100), subject: text(body.subject, "Subject", 2, 180),
     interest: text(body.interest ?? "", "Interest", 0, 80), message: text(body.message, "Message", 10, 5000),
@@ -28,7 +29,7 @@ async function receive(db, body, client, mail) {
     data.recent.push({ client, at: now });
     data.messages.unshift(message);
   });
-  scheduleAlert(db, message, mail);
+  scheduleAlert(db, message, notice?.token, mail);
   return { status: 201, body: { ok: true, id: message.id } };
 }
 
@@ -80,8 +81,17 @@ export async function dispatch(req, db, mail = null) {
     return authAction(db, route, requestBody(req, route), id, client);
   }
   if (method === "POST" && route === "contact") return receive(db, requestBody(req, route), client, mail);
+  if (method === "POST" && route === "alerts/claim" && mail) {
+    return { body: await claim(db, requestBody(req, route)) };
+  }
 
   await authenticated(db, id);
+  if (route === "admin/alerts" && method === "GET") {
+    return { body: { configured: !!(await db.read("admin.json"))?.data.alertEndpoint } };
+  }
+  if (route === "admin/alerts" && method === "PUT") {
+    return { body: await connectAlerts(db, requestBody(req, route).endpoint) };
+  }
   if (method === "POST" && route === "admin/contact/import") {
     return { body: await importContacts(db, requestBody(req, route)) };
   }
@@ -90,7 +100,10 @@ export async function dispatch(req, db, mail = null) {
     requestBody(req, route);
     return { body: await retryAlert(db, retry[1], mail) };
   }
-  if (method === "GET" && route === "contact") return { body: (await db.read(inbox))?.data.messages ?? [] };
+  if (method === "GET" && route === "contact") {
+    const list = (await db.read(inbox))?.data.messages ?? [];
+    return { body: list.map(m => m.alert ? { ...m, alert: { status: m.alert.status, at: m.alert.at } } : m) };
+  }
   const message = /^contact\/([a-z0-9-]+)$/.exec(route);
   if (method === "DELETE" && message) {
     requestBody(req, route);

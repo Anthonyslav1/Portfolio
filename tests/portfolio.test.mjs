@@ -149,50 +149,118 @@ test("limited attempts and no automatic admin registration", async () => {
   await assert.rejects(call("POST", "auth/login", { email, password }), { status: 503 });
 });
 
-test("an alert uses the private owner address and only follows a committed save", async () => {
-  const scheduled = [];
-  const requests = [];
-  const mail = {
-    waitUntil: work => scheduled.push(work),
-    send: async (url, options) => {
-      requests.push({ url, payload: JSON.parse(options.body) });
-      return Response.json({ success: "true", message: "Form submitted successfully." });
-    },
-  };
+const script = "https://script.google.com/macros/s/" + "H".repeat(32) + "/exec";
+const connect = async (call, sid) => call("PUT", "admin/alerts", { endpoint: script }, sid);
+
+test("email ticket belongs to one owner, is single-use and reveals no visitor fields", async () => {
+  const pending = [];
+  const mail = { waitUntil: p => pending.push(p), send: async () => { throw Error("Unexpected call"); } };
   const { call, login, db } = setup(mail);
-  const sent = await call("POST", "contact", { ...contact, _cc: contact.email, alert: { status: "accepted" } });
-  await Promise.all(scheduled);
-  assert.equal(requests.length, 1);
-  assert.equal(requests[0].url, "https://formsubmit.co/ajax/" + email);
-  for (const value of Object.values(contact)) assert.ok(!JSON.stringify(requests[0].payload).includes(value));
-  assert.equal(requests[0].payload.Dashboard, "https://anthony-omega.vercel.app/admin");
-  assert.deepEqual(Object.keys(sent.body).sort(), ["id", "ok"]);
   const sid = await login();
-  assert.equal((await call("GET", "contact", {}, sid)).body[0].alert.status, "accepted");
+  await assert.rejects(connect(call, ""), { status: 401 });
+  await assert.rejects(call("PUT", "admin/alerts", { endpoint: "https://example.org/exec" }, sid), { status: 400 });
+  await connect(call, sid);
+  assert.deepEqual((await call("GET", "admin/alerts", {}, sid)).body, { configured: true });
+  let target;
+  let payload;
+  let receipt;
+  mail.send = async (url, options) => {
+    target = url;
+    payload = JSON.parse(options.body);
+    receipt = (await call("POST", "alerts/claim", { ...payload, owner: email })).body;
+    return Response.json({ sent: true });
+  };
+  const sent = await call("POST", "contact", { ...contact, owner: contact.email, alert: { status: "accepted" } });
+  await Promise.all(pending);
+  assert.equal(target, script);
+  assert.deepEqual(Object.keys(payload).sort(), ["id", "token"]);
+  assert.deepEqual(Object.keys(receipt).sort(), ["ok", "receipt", "received"]);
+  assert.equal(receipt.receipt, sent.body.id.slice(0, 8));
+  await assert.rejects(call("POST", "alerts/claim", { ...payload, owner: email }), { status: 403 });
+  assert.deepEqual(Object.keys(sent.body).sort(), ["id", "ok"]);
+  const [message] = (await call("GET", "contact", {}, sid)).body;
+  assert.equal(message.alert.proof, undefined);
+  assert.equal(message.alert.status, "accepted");
   await assert.rejects(call("POST", "admin/contact/" + sent.body.id + "/retry", {}, sid), { status: 409 });
   db.write = async () => { throw Error("Offline"); };
   await assert.rejects(call("POST", "contact", contact), /Offline/);
-  assert.equal(scheduled.length, 1);
+  assert.equal(pending.length, 1);
 });
 
-test("mail failure leaves inquiries intact and retry is private and rate limited", async () => {
+test("missing setup or mail failure leaves inquiries intact and retry is private", async () => {
   const pending = [];
-  const mail = { waitUntil: p => pending.push(p), send: async () => { throw Error("timeout"); } };
+  let ticket;
+  const mail = { waitUntil: p => pending.push(p), send: async (url, options) => {
+    ticket = JSON.parse(options.body);
+    throw Error("timeout");
+  } };
   const { call, login, db } = setup(mail);
   const sent = await call("POST", "contact", contact);
   await Promise.all(pending);
   const sid = await login();
   const msg = (await call("GET", "contact", {}, sid)).body[0];
-  assert.equal(msg.alert.status, "failed");
+  assert.equal(msg.alert.status, "unconfigured");
   assert.equal(msg.message, contact.message);
   const route = "admin/contact/" + sent.body.id + "/retry";
   await assert.rejects(call("POST", route), { status: 401 });
   await assert.rejects(call("POST", route, {}, sid), { status: 429 });
+  await connect(call, sid);
   await update(db, "inbox.json", null, data => { data.messages[0].alert.at = 0; });
-  mail.send = async () => Response.json({ success: false, message: "Please activate this form." });
   await call("POST", route, {}, sid);
   await Promise.all(pending);
-  assert.equal((await call("GET", "contact", {}, sid)).body[0].alert.status, "activation");
+  assert.equal((await call("GET", "contact", {}, sid)).body[0].alert.status, "failed");
+  await assert.rejects(call("POST", "alerts/claim", { ...ticket, owner: email }), { status: 403 });
+});
+
+test("an impostor cannot claim a pending alert and redirects never receive POST data", async () => {
+  const pending = [];
+  const mail = { waitUntil: p => pending.push(p) };
+  const { call, login } = setup(mail);
+  const sid = await login();
+  await connect(call, sid);
+  const outcomes = [];
+  mail.send = async (url, options) => {
+    if (options.method === "POST") {
+      const input = { ...JSON.parse(options.body), owner: email };
+      for (const invalid of [{ ...input, owner: contact.email }, { ...input, token: secret() }]) {
+        try { await call("POST", "alerts/claim", invalid); } catch (err) { outcomes.push(err.status); }
+      }
+      outcomes.push((await call("POST", "alerts/claim", input)).body.ok);
+      return Response.redirect("https://script.googleusercontent.com/macros/echo", 302);
+    }
+    outcomes.push(options.body === undefined);
+    return Response.json({ sent: true });
+  };
+  await call("POST", "contact", contact);
+  await Promise.all(pending);
+  assert.deepEqual(outcomes, [403, 403, true, true]);
+  assert.equal((await call("GET", "contact", {}, sid)).body[0].alert.status, "accepted");
+});
+
+test("Apps Script sends only fixed owner alerts after a valid receipt", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { runInNewContext } = await import("node:vm");
+  const letters = [];
+  let valid = false;
+  const mock = {
+    Session: { getEffectiveUser: () => ({ getEmail: () => email }) },
+    UrlFetchApp: { fetch: () => ({ getResponseCode: () => valid ? 200 : 403,
+      getContentText: () => JSON.stringify({ ok: true, receipt: "12345678", received: "Monday" }) }) },
+    MailApp: { sendEmail: letter => letters.push(letter) },
+    ContentService: { MimeType: { JSON: "json" }, createTextOutput: s => ({ setMimeType: () => JSON.parse(s) }) },
+  };
+  const event = { postData: { contents: JSON.stringify({
+    id: "12345678-1111-2222-3333-000000000000", token: secret(), to: contact.email, message: contact.message,
+  }) } };
+  const script = readFileSync("frontend/public/portfolio-alerts.gs", "utf8");
+  const doPost = runInNewContext(script + "\ndoPost", mock);
+  assert.equal(doPost(event).sent, false);
+  assert.equal(letters.length, 0);
+  valid = true;
+  assert.equal(doPost(event).sent, true);
+  assert.equal(letters[0].to, email);
+  assert.ok(!letters[0].body.includes(contact.message));
+  assert.equal(letters.length, 1);
 });
 
 test("protected import previews, preserves dates, skips copies and never alerts", async () => {

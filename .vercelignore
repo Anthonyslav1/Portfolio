@@ -9,3 +9,4 @@ test_reports/
 frontend/build/
 frontend/node_modules/
 **/.env*
+node_modules/

@@ -10,8 +10,12 @@ const readTime = (content) => Math.max(1, Math.round((content || "").split(/\s+/
 export const JournalSection = () => {
   const [posts, setPosts] = useState(null);
 
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    axios.get(STATIC_SITE ? "/journal.json" : `${API}/journal`).then((r) => setPosts(r.data)).catch(() => setPosts([]));
+    axios.get(STATIC_SITE ? "/journal.json" : `${API}/journal`).then(({ data }) => {
+      if (!Array.isArray(data)) throw Error("Invalid journal");
+      setPosts(data);
+    }).catch(() => setFailed(true));
   }, []);
 
   return (
@@ -33,7 +37,8 @@ export const JournalSection = () => {
         </motion.div>
 
         <div className="mt-14">
-          {posts === null && <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">Loading dispatches...</p>}
+          {failed && <p role="alert">The journal is temporarily unavailable. Please try again later.</p>}
+          {!failed && posts === null && <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">Loading dispatches...</p>}
           {posts !== null && posts.length === 0 && (
             <div data-testid="journal-empty-state" className="border-t border-neutral-900/10 py-10 flex items-center gap-4">
               <PenLine size={18} className="text-[#D95232]" />

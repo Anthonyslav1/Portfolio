@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import { Loader2, LogOut, Mail, PenLine, Plus, Trash2, Pencil } from "lucide-react";
-import { API, useAuth, formatApiErrorDetail } from "@/context/AuthContext";
+import { API, PORTFOLIO_API, useAuth, formatApiErrorDetail } from "@/context/AuthContext";
+import PasswordForm from "./PasswordForm";
 import { inputCls } from "@/components/admin/AdminLogin";
 
 const EMPTY_FORM = { title: "", excerpt: "", content: "", tags: "", published: false };
@@ -18,23 +19,37 @@ export default function AdminDashboard() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
 
-  const loadMessages = () =>
-    axios.get(`${API}/contact`, { withCredentials: true }).then((r) => setMessages(r.data)).catch(() => setMessages([]));
-  const loadPosts = () =>
-    axios.get(`${API}/admin/journal`, { withCredentials: true }).then((r) => setPosts(r.data)).catch(() => setPosts([]));
+  const [failed, setFailed] = useState({});
+  const load = useCallback(async panel => {
+    const messagesPanel = panel === "messages";
+    const setItems = messagesPanel ? setMessages : setPosts;
+    setFailed(prev => ({ ...prev, [panel]: false }));
+    try {
+      const { data } = await axios.get(API + (messagesPanel ? "/contact" : "/admin/journal"), { withCredentials: true });
+      if (!Array.isArray(data)) throw Error("Invalid response");
+      setItems(data);
+    } catch (err) {
+      if (err.response?.status === 401) setUser(false);
+      else setFailed(prev => ({ ...prev, [panel]: true }));
+    }
+  }, [setUser]);
 
   useEffect(() => {
-    loadMessages();
-    loadPosts();
-  }, []);
+    if (tab !== "password") load(tab);
+  }, [tab, load]);
 
   const logout = async () => {
-    await axios.post(`${API}/auth/logout`, {}, { withCredentials: true }).catch(() => {});
-    setUser(false);
-    navigate("/admin/login");
+    try {
+      await axios.post(API + "/auth/logout", {}, { withCredentials: true });
+      setUser(false);
+      navigate("/admin/login", { replace: true });
+    } catch {
+      toast.error("Sign out failed. Please try again.");
+    }
   };
 
   const deleteMessage = async (id) => {
+    if (!window.confirm("Permanently delete this message?")) return;
     try {
       await axios.delete(`${API}/contact/${id}`, { withCredentials: true });
       setMessages((m) => m.filter((x) => x.id !== id));
@@ -58,6 +73,7 @@ export default function AdminDashboard() {
     e.preventDefault();
     setSaving(true);
     const payload = {
+      ...(PORTFOLIO_API && editing?.id ? { updated_at: editing.updated_at ?? null } : {}),
       title: form.title,
       excerpt: form.excerpt,
       content: form.content,
@@ -73,7 +89,7 @@ export default function AdminDashboard() {
         toast.success("Post created");
       }
       setEditing(null);
-      loadPosts();
+      load("journal");
     } catch (err) {
       toast.error(formatApiErrorDetail(err.response?.data?.detail));
     } finally {
@@ -82,6 +98,7 @@ export default function AdminDashboard() {
   };
 
   const deletePost = async (id) => {
+    if (!window.confirm("Permanently delete this post?")) return;
     try {
       await axios.delete(`${API}/admin/journal/${id}`, { withCredentials: true });
       setPosts((p) => p.filter((x) => x.id !== id));
@@ -116,26 +133,32 @@ export default function AdminDashboard() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button data-testid="admin-tab-messages" onClick={() => setTab("messages")} className={tabCls("messages")}>
             <span className="inline-flex items-center gap-2"><Mail size={14} /> Messages</span>
           </button>
           <button data-testid="admin-tab-journal" onClick={() => setTab("journal")} className={tabCls("journal")}>
             <span className="inline-flex items-center gap-2"><PenLine size={14} /> Journal</span>
           </button>
+          {PORTFOLIO_API && <button data-testid="admin-tab-password" className={tabCls("password")} onClick={() => setTab("password")}>Password</button>}
+          {tab !== "password" && !(tab === "journal" && editing) && (
+            <button className="ml-auto underline text-sm" onClick={() => load(tab)}>Refresh</button>
+          )}
         </div>
 
+        {tab === "password" && <PasswordForm />}
+        {failed[tab] && <p role="alert" className="mt-6 text-[#AC381F]">Could not load the latest {tab}. Please refresh.</p>}
         {tab === "messages" && (
           <div data-testid="admin-messages-panel" className="mt-8 flex flex-col gap-4">
-            {messages === null && <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">Loading...</p>}
-            {messages?.length === 0 && <p data-testid="admin-messages-empty" className="text-sm text-[#83867D]">No enquiries yet.</p>}
+            {!failed.messages && messages === null && <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">Loading...</p>}
+            {!failed.messages && messages?.length === 0 && <p data-testid="admin-messages-empty" className="text-sm text-[#83867D]">No enquiries yet.</p>}
             {messages?.map((m) => (
-              <div key={m.id} data-testid={`admin-message-${m.id}`} className="card-surface p-6">
+              <div key={m.id} data-testid={`admin-message-${m.id}`} className="card-surface p-6 [overflow-wrap:anywhere]">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-display text-xl text-[#111210]">{m.subject}</p>
                     <p className="mt-1 font-mono2 text-[11px] uppercase tracking-[0.15em] text-[#83867D]">
-                      {m.name} · {m.email} · {m.interest || "No interest selected"}
+                      {m.name} · <a className="underline normal-case" href={"mailto:" + encodeURIComponent(m.email).replace("%40", "@")}>{m.email}</a> · {m.interest || "No interest selected"}
                     </p>
                   </div>
                   <div className="flex items-center gap-4">
@@ -157,8 +180,8 @@ export default function AdminDashboard() {
               <Plus size={15} /> New Post
             </button>
             <div className="mt-6 flex flex-col gap-4">
-              {posts === null && <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">Loading...</p>}
-              {posts?.length === 0 && <p className="text-sm text-[#83867D]">No posts yet.</p>}
+              {!failed.journal && posts === null && <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">Loading...</p>}
+              {!failed.journal && posts?.length === 0 && <p className="text-sm text-[#83867D]">No posts yet.</p>}
               {posts?.map((p) => (
                 <div key={p.id} data-testid={`admin-post-${p.id}`} className="card-surface p-6 flex flex-wrap items-center justify-between gap-4">
                   <div>
@@ -168,7 +191,7 @@ export default function AdminDashboard() {
                         {p.published ? "Published" : "Draft"}
                       </span>
                     </div>
-                    <p className="mt-1 font-mono2 text-[11px] text-[#83867D]">/journal/{p.slug} · updated {new Date(p.updated_at).toLocaleDateString()}</p>
+                    <p className="mt-1 font-mono2 text-[11px] text-[#83867D]">/journal/{p.slug}{p.updated_at && (" · updated " + new Date(p.updated_at).toLocaleDateString())}</p>
                   </div>
                   <div className="flex items-center gap-4">
                     <button data-testid={`admin-post-edit-${p.id}`} onClick={() => openEdit(p)} className="inline-flex items-center gap-1.5 font-mono2 text-[11px] uppercase tracking-[0.15em] text-[#52544E] hover:text-[#D95232] transition-colors">
@@ -190,7 +213,7 @@ export default function AdminDashboard() {
             <input data-testid="admin-post-title-input" required minLength={3} placeholder="Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className={inputCls} />
             <input data-testid="admin-post-excerpt-input" placeholder="Excerpt (shown on cards)" value={form.excerpt} onChange={(e) => setForm({ ...form, excerpt: e.target.value })} className={inputCls} />
             <input data-testid="admin-post-tags-input" placeholder="Tags, comma separated" value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className={inputCls} />
-            <textarea data-testid="admin-post-content-input" required minLength={10} rows={14} placeholder={"Write your essay in Markdown...\n\n## Headings, **bold**, links, lists and\n\n```solidity\n// code blocks\n```\n\nall render on the article page."} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} className={`${inputCls} resize-y font-mono2`} />
+            <textarea data-testid="admin-post-content-input" required minLength={10} data-lenis-prevent rows={14} placeholder={"Write your essay in Markdown...\n\n## Headings, **bold**, links, lists and\n\n```solidity\n// code blocks\n```\n\nall render on the article page."} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} className={`${inputCls} resize-y font-mono2`} />
             <p className="font-mono2 text-[11px] text-[#83867D]">Markdown supported — headings, code blocks, links, lists, quotes.</p>
             <label className="inline-flex items-center gap-3 text-sm text-[#52544E] cursor-pointer">
               <input data-testid="admin-post-published-toggle" type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} className="w-4 h-4 accent-[#D95232]" />

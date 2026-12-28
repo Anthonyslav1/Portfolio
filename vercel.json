@@ -1,9 +1,21 @@
 {
   "framework": null,
-  "installCommand": "yarn --cwd frontend install --frozen-lockfile --ignore-scripts --non-interactive",
+  "installCommand": "yarn install --frozen-lockfile --ignore-scripts --non-interactive && yarn --cwd frontend install --frozen-lockfile --ignore-scripts --non-interactive",
   "buildCommand": "node scripts/build-vercel.cjs",
   "outputDirectory": "frontend/build",
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/dispatch?route=:path*"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/dispatch?route=sitemap"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/index.html"
+    },
     {
       "source": "/journal/:slug",
       "destination": "/index.html"
@@ -26,6 +38,24 @@
           "value": "DENY"
         }
       ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/dispatch.js": {
+      "includeFiles": "scripts/*.json"
+    }
+  }
 }

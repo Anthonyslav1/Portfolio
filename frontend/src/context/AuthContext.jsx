@@ -2,7 +2,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 import axios from "axios";
 
 export const STATIC_SITE = process.env.REACT_APP_STATIC_PORTFOLIO === "true";
-export const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+export const PORTFOLIO_API = process.env.REACT_APP_PORTFOLIO_API === "true";
+export const API = PORTFOLIO_API ? "/api" : `${process.env.REACT_APP_BACKEND_URL || ""}/api`;
 
 const AuthContext = createContext(null);
 
@@ -10,14 +11,16 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    if (STATIC_SITE) {
+    if (STATIC_SITE || !window.location.pathname.startsWith("/admin")) {
       setUser(false);
       return;
     }
+    let active = true;
     axios
       .get(`${API}/auth/me`, { withCredentials: true })
-      .then((r) => setUser(r.data))
-      .catch(() => setUser(false));
+      .then(({ data }) => { if (active) setUser(data?.email && (!PORTFOLIO_API || data.role === "admin") ? data : false); })
+      .catch(() => { if (active) setUser(false); });
+    return () => { active = false; };
   }, []);
 
   return <AuthContext.Provider value={{ user, setUser }}>{children}</AuthContext.Provider>;

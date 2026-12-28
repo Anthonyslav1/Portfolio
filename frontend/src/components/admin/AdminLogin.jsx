@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { Loader2 } from "lucide-react";
-import { API, useAuth, formatApiErrorDetail } from "@/context/AuthContext";
+import { API, PORTFOLIO_API, useAuth, formatApiErrorDetail } from "@/context/AuthContext";
 
 export const inputCls =
   "w-full bg-[#FAF8F5] border border-neutral-900/15 px-4 py-3.5 text-sm text-[#111210] placeholder:text-[#83867D] focus:outline-none focus:border-[#D95232] transition-colors";
@@ -25,6 +25,7 @@ export default function AdminLogin() {
     setLoading(true);
     try {
       const { data } = await axios.post(`${API}/auth/login`, { email, password }, { withCredentials: true });
+      if (!data?.email || (PORTFOLIO_API && data.role !== "admin")) throw Error("Unexpected response");
       setUser(data);
       navigate("/admin");
     } catch (err) {
@@ -45,8 +46,8 @@ export default function AdminLogin() {
           <h1 className="font-display mt-2 text-3xl text-[#111210]">Admin sign in</h1>
         </div>
         <div className="mt-8 flex flex-col gap-4">
-          <input data-testid="admin-login-email-input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
-          <input data-testid="admin-login-password-input" type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
+          <input data-testid="admin-login-email-input" aria-label="Email" autoComplete="username" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
+          <input data-testid="admin-login-password-input" aria-label="Password" autoComplete="current-password" type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
           {error && (
             <p data-testid="admin-login-error" className="text-sm text-[#D95232]">{error}</p>
           )}
@@ -58,7 +59,7 @@ export default function AdminLogin() {
           <button
             data-testid="admin-login-submit-button"
             type="submit"
-            disabled={loading}
+            disabled={loading || user === null}
             className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#D95232] text-white font-mono2 text-xs uppercase tracking-[0.2em] hover:bg-[#C24224] disabled:opacity-60 transition-colors"
           >
             {loading && <Loader2 size={15} className="animate-spin" />}

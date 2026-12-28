@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { Loader2, Send } from "lucide-react";
 import { SOCIALS } from "@/data/content";
-import { API, STATIC_SITE } from "@/context/AuthContext";
+import { API, STATIC_SITE, PORTFOLIO_API } from "@/context/AuthContext";
 
 const INTERESTS = ["Partnership / Business", "Speaking / Events", "Consulting", "Press / Media", "Other"];
 
@@ -12,17 +12,22 @@ export const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", subject: "", interest: INTERESTS[0], message: "" });
   const [loading, setLoading] = useState(false);
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const [notice, setNotice] = useState("");
+  const set = (k) => (e) => { setNotice(""); setForm({ ...form, [k]: e.target.value }); };
 
   const submit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+    setNotice("");
     setLoading(true);
     try {
-      await axios.post(`${API}/contact`, form);
-      toast.success("Dispatch received! Anthony will get back to you shortly.");
+      const { data } = await axios.post(`${API}/contact`, form);
+      if (PORTFOLIO_API && !data?.id) throw Error("No receipt");
+      setNotice("Thanks! Your message is in Anthony’s inbox.");
       setForm({ name: "", email: "", subject: "", interest: INTERESTS[0], message: "" });
     } catch (err) {
-      toast.error("Could not send your dispatch. Please try again.");
+      const detail = err.response?.data?.detail;
+      toast.error(typeof detail === "string" ? detail : "Could not send your message. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -46,11 +51,11 @@ export const Contact = () => {
             Let's build something that ships
           </h2>
           <p className="mt-5 text-base text-[#52544E] leading-relaxed max-w-md">
-            For partnerships, speaking invitations or feedback on Agent Control, reach me on LinkedIn or X.
+            For partnerships, speaking invitations or feedback on Agent Control, {STATIC_SITE ? "reach me on LinkedIn or X." : "send me a message here."}
           </p>
           <div className="mt-10 space-y-3">
             <p className="font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#83867D]">Base — Lagos / Abuja, Nigeria · Global Remote</p>
-            <p className="font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#83867D]">Fastest — LinkedIn or X · @anthonyslav1</p>
+            <p className="font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#83867D]"><a href={SOCIALS.linkedin} className="underline">LinkedIn</a> · <a href={SOCIALS.x} className="underline">X @anthonyslav1</a></p>
           </div>
         </motion.div>
 
@@ -74,19 +79,20 @@ export const Contact = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <p className="font-mono2 text-[11px] uppercase tracking-[0.25em] text-[#83867D]">New Dispatch</p>
+          <p className="font-mono2 text-[11px] uppercase tracking-[0.25em] text-[#83867D]">New message</p>
+          {PORTFOLIO_API && <input hidden tabIndex={-1} autoComplete="off" name="website" value={form.website || ""} onChange={set("website")} />}
           <div className="grid sm:grid-cols-2 gap-5">
-            <input data-testid="contact-input-name" required minLength={2} placeholder="Your name" value={form.name} onChange={set("name")} className={inputCls} />
-            <input data-testid="contact-input-email" required type="email" placeholder="Your email" value={form.email} onChange={set("email")} className={inputCls} />
+            <input aria-label="Your name" autoComplete="name" maxLength={100} data-testid="contact-input-name" required minLength={2} placeholder="Your name" value={form.name} onChange={set("name")} className={inputCls} />
+            <input aria-label="Your email" autoComplete="email" maxLength={254} data-testid="contact-input-email" required type="email" placeholder="Your email" value={form.email} onChange={set("email")} className={inputCls} />
           </div>
-          <input data-testid="contact-input-subject" required minLength={2} placeholder="Subject" value={form.subject} onChange={set("subject")} className={inputCls} />
-          <select data-testid="contact-input-interest" value={form.interest} onChange={set("interest")} className={inputCls}>
+          <input aria-label="Subject" maxLength={180} data-testid="contact-input-subject" required minLength={2} placeholder="Subject" value={form.subject} onChange={set("subject")} className={inputCls} />
+          <select aria-label="Interest" data-testid="contact-input-interest" value={form.interest} onChange={set("interest")} className={inputCls}>
             {INTERESTS.map((i) => (
               <option key={i} value={i}>{i}</option>
             ))}
           </select>
           <textarea
-            data-testid="contact-input-message"
+            aria-label="Your message" maxLength={5000} data-testid="contact-input-message"
             required
             minLength={10}
             rows={5}
@@ -102,8 +108,9 @@ export const Contact = () => {
             className="group inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#D95232] text-white font-mono2 text-xs uppercase tracking-[0.2em] hover:bg-[#C24224] disabled:opacity-60 transition-colors"
           >
             {loading ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
-            {loading ? "Sending..." : "Send Dispatch"}
+            {loading ? "Sending..." : "Send message"}
           </button>
+          {notice && <p role="status" className="text-sm text-[#1E3B2B]">{notice}</p>}
         </motion.form>
         )}
       </div>

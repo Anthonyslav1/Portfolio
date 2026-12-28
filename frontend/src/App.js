@@ -3,7 +3,7 @@ import "@/App.css";
 import Lenis from "lenis";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
-import { AuthProvider, STATIC_SITE } from "@/context/AuthContext";
+import { AuthProvider, STATIC_SITE, PORTFOLIO_API } from "@/context/AuthContext";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
@@ -19,6 +19,7 @@ import { Footer } from "@/components/portfolio/Footer";
 import JournalPost from "@/components/portfolio/JournalPost";
 import AdminLogin from "@/components/admin/AdminLogin";
 import AdminDashboard from "@/components/admin/AdminDashboard";
+import PasswordForm from "@/components/admin/PasswordForm";
 import ForgotPassword from "@/components/admin/ForgotPassword";
 import ResetPassword from "@/components/admin/ResetPassword";
 import { ProtectedRoute } from "@/components/admin/ProtectedRoute";
@@ -69,8 +70,8 @@ function App() {
             <Route path="/journal/:slug" element={<JournalPost />} />
             {!STATIC_SITE && (<>
             <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin/forgot-password" element={<ForgotPassword />} />
-            <Route path="/admin/reset-password" element={<ResetPassword />} />
+            <Route path="/admin/forgot-password" element={PORTFOLIO_API ? <PasswordForm recovery /> : <ForgotPassword />} />
+            <Route path="/admin/reset-password" element={PORTFOLIO_API ? <PasswordForm recovery /> : <ResetPassword />} />
             <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
             </>)}
             <Route path="*" element={<Home />} />

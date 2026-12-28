@@ -1,11 +1,13 @@
 import { storage, HttpError } from "../server/store.mjs";
 import { dispatch } from "../server/portfolio.mjs";
+import { waitUntil } from "@vercel/functions";
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "private, no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
   try {
-    const result = await dispatch(req, storage);
+    const mail = process.env.VERCEL_ENV === "production" ? { waitUntil } : null;
+    const result = await dispatch(req, storage, mail);
     if (result.cookie) res.setHeader("Set-Cookie", result.cookie);
     if (result.xml) {
       res.setHeader("Content-Type", "application/xml; charset=utf-8");

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Loader2, LogOut, Mail, PenLine, Plus, Trash2, Pencil } from "lucide-react";
 import { API, PORTFOLIO_API, useAuth, formatApiErrorDetail } from "@/context/AuthContext";
 import PasswordForm from "./PasswordForm";
+import { AlertStatus, ImportMessages } from "./InboxTools";
 import { inputCls } from "@/components/admin/AdminLogin";
 
 const EMPTY_FORM = { title: "", excerpt: "", content: "", tags: "", published: false };
@@ -150,6 +151,7 @@ export default function AdminDashboard() {
         {failed[tab] && <p role="alert" className="mt-6 text-[#AC381F]">Could not load the latest {tab}. Please refresh.</p>}
         {tab === "messages" && (
           <div data-testid="admin-messages-panel" className="mt-8 flex flex-col gap-4">
+            {PORTFOLIO_API && <ImportMessages refresh={() => load("messages")} />}
             {!failed.messages && messages === null && <p className="font-mono2 text-xs uppercase tracking-[0.2em] text-[#83867D]">Loading...</p>}
             {!failed.messages && messages?.length === 0 && <p data-testid="admin-messages-empty" className="text-sm text-[#83867D]">No enquiries yet.</p>}
             {messages?.map((m) => (
@@ -169,6 +171,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
                 <p className="mt-4 text-sm text-[#52544E] leading-relaxed whitespace-pre-wrap border-t border-neutral-900/10 pt-4">{m.message}</p>
+                {PORTFOLIO_API && <AlertStatus message={m} refresh={() => load("messages")} />}
               </div>
             ))}
           </div>

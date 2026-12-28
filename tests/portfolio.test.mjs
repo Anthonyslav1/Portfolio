@@ -50,7 +50,7 @@ const contact = {
   message: "I would like to invite you to speak.", interest: "Speaking / Events",
 };
 
-function setup() {
+function setup(mail) {
   const docs = new Map([["admin.json", { data: structuredClone(initial), etag: 1 }]]);
   const db = {
     read: async name => structuredClone(docs.get(name)),
@@ -63,7 +63,7 @@ function setup() {
   const call = (method, route, body = {}, cookie = "", headers = {}) => dispatch({
     method, url: "/api/" + route, body,
     headers: { host: "site.test", origin: "https://site.test", "content-type": "application/json", cookie, ...headers },
-  }, db);
+  }, db, mail);
   const login = async (key = password) => {
     const result = await call("POST", "auth/login", { email, password: key });
     assert.deepEqual(result.body, { email, role: "admin" });
@@ -147,4 +147,76 @@ test("limited attempts and no automatic admin registration", async () => {
   await assert.rejects(call("POST", "auth/recover", bad), { status: 429 });
   db.read = async () => null;
   await assert.rejects(call("POST", "auth/login", { email, password }), { status: 503 });
+});
+
+test("an alert uses the private owner address and only follows a committed save", async () => {
+  const scheduled = [];
+  const requests = [];
+  const mail = {
+    waitUntil: work => scheduled.push(work),
+    send: async (url, options) => {
+      requests.push({ url, payload: JSON.parse(options.body) });
+      return Response.json({ success: "true", message: "Form submitted successfully." });
+    },
+  };
+  const { call, login, db } = setup(mail);
+  const sent = await call("POST", "contact", { ...contact, _cc: contact.email, alert: { status: "accepted" } });
+  await Promise.all(scheduled);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, "https://formsubmit.co/ajax/" + email);
+  for (const value of Object.values(contact)) assert.ok(!JSON.stringify(requests[0].payload).includes(value));
+  assert.equal(requests[0].payload.Dashboard, "https://anthony-omega.vercel.app/admin");
+  assert.deepEqual(Object.keys(sent.body).sort(), ["id", "ok"]);
+  const sid = await login();
+  assert.equal((await call("GET", "contact", {}, sid)).body[0].alert.status, "accepted");
+  await assert.rejects(call("POST", "admin/contact/" + sent.body.id + "/retry", {}, sid), { status: 409 });
+  db.write = async () => { throw Error("Offline"); };
+  await assert.rejects(call("POST", "contact", contact), /Offline/);
+  assert.equal(scheduled.length, 1);
+});
+
+test("mail failure leaves inquiries intact and retry is private and rate limited", async () => {
+  const pending = [];
+  const mail = { waitUntil: p => pending.push(p), send: async () => { throw Error("timeout"); } };
+  const { call, login, db } = setup(mail);
+  const sent = await call("POST", "contact", contact);
+  await Promise.all(pending);
+  const sid = await login();
+  const msg = (await call("GET", "contact", {}, sid)).body[0];
+  assert.equal(msg.alert.status, "failed");
+  assert.equal(msg.message, contact.message);
+  const route = "admin/contact/" + sent.body.id + "/retry";
+  await assert.rejects(call("POST", route), { status: 401 });
+  await assert.rejects(call("POST", route, {}, sid), { status: 429 });
+  await update(db, "inbox.json", null, data => { data.messages[0].alert.at = 0; });
+  mail.send = async () => Response.json({ success: false, message: "Please activate this form." });
+  await call("POST", route, {}, sid);
+  await Promise.all(pending);
+  assert.equal((await call("GET", "contact", {}, sid)).body[0].alert.status, "activation");
+});
+
+test("protected import previews, preserves dates, skips copies and never alerts", async () => {
+  const { call, login } = setup({ waitUntil() { assert.fail("Unexpected email"); } });
+  const sid = await login();
+  const route = "admin/contact/import";
+  const old = { ...contact, created_at: { $date: "2025-11-12T14:34:01.000Z" }, _id: { $oid: "source1" } };
+  const body = { messages: [old, old], source: "emergent", apply: false };
+  await assert.rejects(call("POST", route, body), { status: 401 });
+  const preview = (await call("POST", route, body, sid)).body;
+  assert.deepEqual(preview, { added: 1, skipped: 1, total: 1 });
+  assert.equal((await call("GET", "contact", {}, sid)).body.length, 0);
+  body.apply = true;
+  assert.deepEqual((await call("POST", route, body, sid)).body, preview);
+  assert.equal((await call("POST", route, body, sid)).body.added, 0);
+  const copy = { ...contact, id: "mail1", created_at: "2025-11-12T14:34:05Z" };
+  const other = { ...copy, id: "mail2", created_at: "2025-11-14T14:34:05Z" };
+  const emailCopy = { ...body, source: "email", messages: [copy, other] };
+  assert.deepEqual((await call("POST", route, emailCopy, sid)).body, { added: 1, skipped: 1, total: 2 });
+  const items = (await call("GET", "contact", {}, sid)).body;
+  assert.equal(items[1].created_at, old.created_at.$date);
+  assert.equal(items[0].imported_from, "email");
+  assert.equal(items[1].alert, undefined);
+  await assert.rejects(call("POST", route, { ...body, messages: [{ ...old, name: "changed" }] }, sid), { status: 409 });
+  await assert.rejects(call("POST", route, { ...body, messages: [old, { ...old, created_at: "invalid" }] }, sid), { status: 400 });
+  assert.equal((await call("GET", "contact", {}, sid)).body.length, 2);
 });

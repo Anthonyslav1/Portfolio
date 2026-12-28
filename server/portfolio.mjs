@@ -3,15 +3,18 @@ import { HttpError, update } from "./store.mjs";
 import { sessionId, authenticated, authAction } from "./auth.mjs";
 import { digest } from "./credentials.mjs";
 import { journal, editJournal, text, sitemap } from "./journal.mjs";
+import { importContacts } from "./import-contacts.mjs";
+import { queued, retryAlert, scheduleAlert } from "./notifications.mjs";
 
 const inbox = "inbox.json";
 const empty = { messages: [], recent: [] };
 
-async function receive(db, body, client) {
+async function receive(db, body, client, mail) {
   if (body.website) throw new HttpError(400, "Please leave the website field empty.");
   const email = text(body.email, "Email", 5, 254);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, "Enter a valid email address.");
   const message = {
+    ...(mail && { alert: queued() }),
     id: randomUUID(), created_at: new Date().toISOString(), email,
     name: text(body.name, "Name", 2, 100), subject: text(body.subject, "Subject", 2, 180),
     interest: text(body.interest ?? "", "Interest", 0, 80), message: text(body.message, "Message", 10, 5000),
@@ -25,6 +28,7 @@ async function receive(db, body, client) {
     data.recent.push({ client, at: now });
     data.messages.unshift(message);
   });
+  scheduleAlert(db, message, mail);
   return { status: 201, body: { ok: true, id: message.id } };
 }
 
@@ -40,7 +44,7 @@ function requestBody(req, route) {
     return {};
   }
   if (!/^application\/json(?:\s*;|$)/i.test(h["content-type"] || "")) throw new HttpError(415, "Use JSON.");
-  const max = route.startsWith("admin/journal") ? 500000 : 24000;
+  const max = route === "admin/contact/import" ? 3000000 : route.startsWith("admin/journal") ? 500000 : 24000;
   if (Number(h["content-length"]) > max) throw new HttpError(413, "Request too large.");
   let data;
   try {
@@ -53,7 +57,7 @@ function requestBody(req, route) {
   return data;
 }
 
-export async function dispatch(req, db) {
+export async function dispatch(req, db, mail = null) {
   const url = new URL(req.url, "https://portfolio.local");
   const route = (req.query?.route ?? url.searchParams.get("route") ?? url.pathname.replace(/^\/api\//, ""))
     .toString().replace(/\/$/, "");
@@ -75,9 +79,17 @@ export async function dispatch(req, db) {
   if (method === "POST" && route.startsWith("auth/")) {
     return authAction(db, route, requestBody(req, route), id, client);
   }
-  if (method === "POST" && route === "contact") return receive(db, requestBody(req, route), client);
+  if (method === "POST" && route === "contact") return receive(db, requestBody(req, route), client, mail);
 
   await authenticated(db, id);
+  if (method === "POST" && route === "admin/contact/import") {
+    return { body: await importContacts(db, requestBody(req, route)) };
+  }
+  const retry = /^admin\/contact\/([a-f0-9-]+)\/retry$/.exec(route);
+  if (method === "POST" && retry) {
+    requestBody(req, route);
+    return { body: await retryAlert(db, retry[1], mail) };
+  }
   if (method === "GET" && route === "contact") return { body: (await db.read(inbox))?.data.messages ?? [] };
   const message = /^contact\/([a-z0-9-]+)$/.exec(route);
   if (method === "DELETE" && message) {

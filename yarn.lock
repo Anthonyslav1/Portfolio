@@ -24,7 +24,14 @@
   dependencies:
     execa "5.1.1"
 
-"@vercel/oidc@^6.0.4":
+"@vercel/functions@4.0.8":
+  version "4.0.8"
+  resolved "https://registry.npmjs.org/@vercel/functions/-/functions-4.0.8.tgz#2ff32e6c5eef8232d70435dee4a45a16bb0d4496"
+  integrity sha512-RsywMiyBhqSvBKWfxjUL6V+jiwWknMReBg6+rQQQU3zEsG8jEzDbHWGc5ZV5zQsCUDpqjhQa+FdoUI3A6k9Azw==
+  dependencies:
+    "@vercel/oidc" "6.0.8"
+
+"@vercel/oidc@6.0.8", "@vercel/oidc@^6.0.4":
   version "6.0.8"
   resolved "https://registry.npmjs.org/@vercel/oidc/-/oidc-6.0.8.tgz#56474d9a60c3293a174043f200ebe12c5fa98dc9"
   integrity sha512-bP/o0Uv2viZ8hy9sz+aRDszVC49Jr9Z1gGfpBuRLCJSmXVHuXa2GOE1R+zgHjw9NTEd0KwFm6GPK7KXEdWitCg==

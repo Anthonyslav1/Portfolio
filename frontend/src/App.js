@@ -23,7 +23,10 @@ import ForgotPassword from "@/components/admin/ForgotPassword";
 import ResetPassword from "@/components/admin/ResetPassword";
 import { ProtectedRoute } from "@/components/admin/ProtectedRoute";
 
+import { usePublicRepositories } from "@/hooks/usePublicRepositories";
+
 function Home() {
+  const repositories = usePublicRepositories();
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -36,10 +39,10 @@ function Home() {
     <main>
       <Hero />
       <Marquee />
-      <About />
+      <About repositoryCount={repositories.data.length} />
       <Timeline />
       <OriginTrace />
-      <Projects />
+      <Projects repositories={repositories} />
       <StartupGuide />
       <JournalSection />
       <Speaking />

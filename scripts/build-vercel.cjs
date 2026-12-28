@@ -34,7 +34,7 @@ execFileSync(process.execPath, [path.join(web, "node_modules/@craco/craco/dist/s
 
 for (const name of ["robots.txt", "llms.txt"]) {
   const file = path.join(build, name);
-  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replaceAll("%REACT_APP_SITE_URL%", url).replaceAll("%REPO_COUNT%", String(require("../frontend/src/data/repositories.json").length)));
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replaceAll("%REACT_APP_SITE_URL%", url));
 }
 fs.writeFileSync(path.join(build, "journal.json"), JSON.stringify(entries));
 const pages = ["/", ...entries.map(entry => "/journal/" + entry.slug)];

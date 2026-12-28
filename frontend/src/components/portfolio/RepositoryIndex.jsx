@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ArrowUpRight, GitFork, Search } from "lucide-react";
-import repositories from "@/data/repositories.json";
 import { PROJECTS, SOCIALS } from "@/data/content";
 
 const descriptions = {
@@ -18,19 +17,22 @@ const descriptions = {
   "pool-ga": "A pool game built in JavaScript.",
 };
 
-const entries = repositories.map(repo => {
+function makeEntry(repo) {
   const url = SOCIALS.github + "/" + repo.name;
   const project = PROJECTS.find(item => item.url === url);
-  const desc = descriptions[repo.name] || project?.desc;
+  const desc = Object.hasOwn(descriptions, repo.name) ? descriptions[repo.name] : project?.desc || repo.description;
   const keywords = [repo.name, repo.language, desc, ...(project?.tags || [])].join(" ").toLowerCase().replace(/[-_]+/g, " ");
   return { ...repo, url, desc, keywords, testId: project?.id };
-});
-const languages = [...new Set(entries.map(repo => repo.language).filter(Boolean))].sort();
+}
+
 const initialCount = 8;
 
-export function RepositoryIndex() {
+export function RepositoryIndex({ repositories }) {
+  const entries = repositories.data.map(makeEntry);
+  const languages = [...new Set(entries.map(repo => repo.language).filter(Boolean))].sort();
   const [query, setQuery] = useState("");
-  const [language, setLanguage] = useState("");
+  const [selectedLanguage, setLanguage] = useState("");
+  const language = languages.includes(selectedLanguage) ? selectedLanguage : "";
   const [kind, setKind] = useState("");
   const [expanded, setExpanded] = useState(false);
   const needle = query.trim().toLowerCase().replace(/[-_]+/g, " ");
@@ -51,6 +53,11 @@ export function RepositoryIndex() {
           {visible.length} of {entries.length} shown
         </p>
       </div>
+      <p className="mt-2 text-sm text-[#52544E]" data-testid="repository-sync">
+        {repositories.isError ? (
+          <>Showing the last available list. <a className="underline" href={SOCIALS.github + "?tab=repositories"}>Check GitHub</a></>
+        ) : repositories.dataUpdatedAt ? "Synced from GitHub · Newest first" : "Checking GitHub…"}
+      </p>
       <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
         <label className="relative col-span-2">
           <Search className="absolute left-4 top-3.5 text-[#52544E]" size={17} aria-hidden />
@@ -80,7 +87,7 @@ export function RepositoryIndex() {
                   {repo.archived && <span>Archived</span>}
                 </div>
                 <p className="mt-1 text-lg font-medium [overflow-wrap:anywhere] group-hover:text-[#AC381F]">{repo.name}</p>
-                {repo.desc && <p className="mt-2 text-sm text-[#52544E] leading-relaxed">{repo.desc}</p>}
+                {repo.desc && <p className="mt-2 text-sm text-[#52544E] leading-relaxed [overflow-wrap:anywhere]">{repo.desc}</p>}
               </div>
               <ArrowUpRight size={19} className="shrink-0 mt-1 group-hover:text-[#AC381F]" />
             </a>

@@ -1,5 +1,3 @@
-import repositories from "./repositories.json";
-
 export const SOCIALS = {
   linkedin: "https://www.linkedin.com/in/anthonyslav1",
   x: "https://x.com/anthonyslav1",
@@ -9,7 +7,7 @@ export const SOCIALS = {
 
 export const STATS = [
   { id: "stat-years", value: 5, suffix: "+", label: "Years Building" },
-  { id: "stat-repos", value: repositories.length, suffix: "", label: "GitHub Repositories" },
+  { id: "stat-repos", suffix: "", label: "GitHub Repositories" },
   { id: "stat-volume", prefix: "$", value: 100, suffix: "k+", label: "Trading Systems Volume" },
   { id: "stat-users", value: 32, suffix: "k", label: "Peak Concurrent Users" },
 ];

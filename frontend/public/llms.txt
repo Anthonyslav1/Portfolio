@@ -8,10 +8,13 @@
 ## Key facts
 - Role: Chief Operating Officer, OriginTrace (https://origintrace.trade), since February 2026
 - Based: Enugu / Lagos / Abuja, Nigeria — global remote
-- Experience: 5+ years building blockchain systems; %REPO_COUNT% public GitHub repositories; trading systems handling ~$100k volume and 32,000 concurrent users
+- Experience: 5+ years building blockchain systems; trading systems handling ~$100k volume and 32,000 concurrent users
 - Previous roles: Dev Lead at Esusu Inc (decentralized community savings on Celo), Blockchain Consultant at Nanocodes Programming Limited, Blockchain Lead at RETHINK TECH LTD
 - Educator brand: Anthony TheStartupGuide — Web3 tutorials, startup execution, tokenomics
 - Ecosystem: GITEX AI Nigeria exhibitor (Hall 5, Booth S074), Founder Dojo Imo participant, sessions with Nigeria's Ministry of Digital Economy & E-Government
+
+## Public repositories
+- Updated from https://github.com/Anthonyslav1?tab=repositories
 
 ## Pages
 - Home / portfolio: %REACT_APP_SITE_URL%/

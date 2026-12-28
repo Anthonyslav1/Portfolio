@@ -5,7 +5,7 @@ import { RepositoryIndex } from "./RepositoryIndex";
 import { SOCIALS } from "@/data/content";
 
 
-export const Projects = () => {
+export const Projects = ({ repositories }) => {
   return (
     <section id="projects" data-testid="github-projects-section" className="py-20 sm:py-28 lg:py-36 border-b border-neutral-900/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
@@ -39,7 +39,7 @@ export const Projects = () => {
 
         <AgentControl />
 
-        <RepositoryIndex />
+        <RepositoryIndex repositories={repositories} />
       </div>
     </section>
   );

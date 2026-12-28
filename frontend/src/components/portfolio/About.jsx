@@ -35,7 +35,7 @@ const MANIFESTO = [
   ["03", "Lift the ecosystem as you climb."],
 ];
 
-export const About = () => {
+export const About = ({ repositoryCount }) => {
   return (
     <section id="about" data-testid="about-section" className="py-20 sm:py-28 lg:py-36 border-b border-neutral-900/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid lg:grid-cols-12 gap-12 lg:gap-16">
@@ -93,7 +93,7 @@ export const About = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
               >
-                <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
+                <Counter value={s.id === "stat-repos" ? repositoryCount : s.value} prefix={s.prefix} suffix={s.suffix} />
                 <p className="mt-2 font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#83867D]">{s.label}</p>
               </motion.div>
             ))}

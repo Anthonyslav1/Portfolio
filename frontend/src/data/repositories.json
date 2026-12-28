@@ -1,197 +1,206 @@
 [
   {
-    "name": "agent_ctrl",
-    "fork": false,
-    "language": "TypeScript"
-  },
-  {
-    "name": "whatsapp-tracker",
-    "fork": false,
-    "language": "Kotlin"
-  },
-  {
-    "name": "8-Ball-Pool",
-    "fork": true,
-    "language": null
-  },
-  {
     "name": "Portfolio",
-    "fork": false,
-    "language": "JavaScript"
+    "language": "JavaScript",
+    "fork": false
   },
   {
     "name": "fix-task-broken",
-    "fork": false,
-    "language": "Python"
+    "language": "Python",
+    "fork": false
   },
   {
     "name": "log-report-dynamo",
-    "fork": false,
-    "language": "Python"
+    "language": "Python",
+    "fork": false
+  },
+  {
+    "name": "agent_ctrl",
+    "language": "TypeScript",
+    "fork": false
   },
   {
     "name": "OriginTrace",
+    "language": null,
     "fork": false,
-    "language": null
-  },
-  {
-    "name": "HireWhirl",
-    "fork": false,
-    "language": "TypeScript"
+    "description": "Enterprise-grade traceability and compliance infrastructure for agricultural supply chains."
   },
   {
     "name": "Health-Driver",
-    "fork": false,
-    "language": "JavaScript"
+    "language": "JavaScript",
+    "fork": false
   },
   {
     "name": "Hack_26",
-    "fork": false,
-    "language": null
+    "language": null,
+    "fork": false
   },
   {
     "name": "nqswap",
-    "fork": false,
-    "language": "TypeScript"
+    "language": "TypeScript",
+    "fork": false
+  },
+  {
+    "name": "whatsapp-tracker",
+    "language": "Kotlin",
+    "fork": false
   },
   {
     "name": "whatsapp-meme-bot",
+    "language": "JavaScript",
+    "fork": false
+  },
+  {
+    "name": "HireWhirl",
+    "language": "TypeScript",
     "fork": false,
-    "language": "JavaScript"
+    "description": "HireWhirl"
   },
   {
     "name": "Ravdesk_mini",
-    "fork": false,
-    "language": "Solidity"
+    "language": "Solidity",
+    "fork": false
   },
   {
     "name": "tippers",
-    "fork": true,
-    "language": "TypeScript"
-  },
-  {
-    "name": "flash-loan-app",
-    "fork": false,
-    "language": "JavaScript"
+    "language": "TypeScript",
+    "fork": true
   },
   {
     "name": "AIreadmegen",
-    "fork": true,
-    "language": "HTML"
+    "language": "HTML",
+    "fork": true
+  },
+  {
+    "name": "flash-loan-app",
+    "language": "JavaScript",
+    "fork": false
   },
   {
     "name": "Ravdesk",
-    "fork": false,
-    "language": "JavaScript"
+    "language": "JavaScript",
+    "fork": false
   },
   {
     "name": "Voting-System",
+    "language": "JavaScript",
     "fork": true,
-    "language": "JavaScript"
+    "description": "Voting System based on Blockchain (Web3.0 Project)"
   },
   {
     "name": "student-voting-system-using-ethereum-blockchain",
-    "fork": true,
-    "language": null
+    "language": null,
+    "fork": true
   },
   {
     "name": "Graso_backend",
-    "fork": true,
-    "language": "Python"
+    "language": "Python",
+    "fork": true
   },
   {
     "name": "GRASO",
-    "fork": false,
-    "language": "Python"
+    "language": "Python",
+    "fork": false
   },
   {
     "name": "Netro",
-    "fork": false,
-    "language": "TypeScript"
+    "language": "TypeScript",
+    "fork": false
   },
   {
     "name": "user",
-    "fork": false,
-    "language": "TypeScript"
+    "language": "TypeScript",
+    "fork": false
   },
   {
     "name": "Flutter-test",
-    "fork": false,
-    "language": "Dart"
+    "language": "Dart",
+    "fork": false
   },
   {
     "name": "moonbeam",
-    "fork": false,
-    "language": "CSS"
+    "language": "CSS",
+    "fork": false
   },
   {
     "name": "Ravdesk--",
-    "fork": false,
-    "language": "Solidity"
+    "language": "Solidity",
+    "fork": false
   },
   {
     "name": "smart-wallet-react",
+    "language": "TypeScript",
     "fork": true,
-    "language": "TypeScript"
+    "description": "Connecting and interacting using smart wallets in a React app"
   },
   {
     "name": "NFT",
+    "language": null,
     "fork": true,
-    "language": null
+    "description": "A simple Next.js app allows for gas-less ERC-20 mints using Account Abstraction."
   },
   {
     "name": "Celo-X-Bunzz",
+    "language": "JavaScript",
     "fork": false,
-    "language": "JavaScript"
+    "description": "Identify_DAO"
   },
   {
     "name": "Celo-Identify",
-    "fork": false,
-    "language": null
+    "language": null,
+    "fork": false
   },
   {
     "name": "INE-1",
-    "fork": true,
-    "language": null
+    "language": null,
+    "fork": true
   },
   {
     "name": "bunzz-client",
-    "fork": true,
-    "language": "HTML"
+    "language": "HTML",
+    "fork": true
   },
   {
     "name": "DAO-FI",
-    "fork": true,
-    "language": "TypeScript"
+    "language": "TypeScript",
+    "fork": true
   },
   {
     "name": "crypto-buddy",
-    "fork": true,
-    "language": null
+    "language": null,
+    "fork": true
   },
   {
     "name": "Cryptobuddies-1",
-    "fork": true,
-    "language": null
+    "language": null,
+    "fork": true
   },
   {
     "name": "Slavero-2.0",
-    "fork": false,
-    "language": "Solidity"
+    "language": "Solidity",
+    "fork": false
   },
   {
     "name": "Slav-token",
-    "fork": false,
-    "language": "Solidity"
+    "language": "Solidity",
+    "fork": false
   },
   {
-    "name": "omen-exchange",
+    "name": "8-Ball-Pool",
+    "language": null,
     "fork": true,
-    "language": null
+    "description": "A multiplayer networking game, following the standard rules of an 8 Ball Pool game."
   },
   {
     "name": "pool-ga",
+    "language": null,
     "fork": true,
-    "language": null
+    "description": "Pool game implemented using Javascript"
+  },
+  {
+    "name": "omen-exchange",
+    "language": null,
+    "fork": true,
+    "description": "Omen exchange"
   }
 ]

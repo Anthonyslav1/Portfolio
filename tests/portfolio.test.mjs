@@ -2,11 +2,49 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { secret, createAdmin } from "../server/credentials.mjs";
 import { dispatch } from "../server/portfolio.mjs";
+import { privateStore, update } from "../server/store.mjs";
+import { BlobNotFoundError, BlobPreconditionFailedError } from "@vercel/blob";
 
 const email = "owner@example.org";
 const password = secret();
 const code = secret();
 const initial = await createAdmin(email, password, code);
+
+test("private updates use the storage version even if the response is compressed", async () => {
+  let version = 1;
+  let rows = ["original"];
+  const db = privateStore({
+    async head() { return { etag: String(version) }; },
+    async get() {
+      const stream = JSON.stringify(rows);
+      if (version === 1) {
+        version++;
+        rows.push("concurrent");
+      }
+      return { statusCode: 200, stream, blob: { etag: 'W/"encoded"' } };
+    },
+    async put(name, value, options) {
+      if (options.ifMatch !== String(version)) throw new BlobPreconditionFailedError();
+      rows = JSON.parse(value);
+    },
+  });
+  await update(db, "journal.json", [], data => data.push("new"));
+  assert.deepEqual(rows, ["original", "concurrent", "new"]);
+});
+
+test("a new inbox cannot overwrite a file created concurrently", async () => {
+  let created = false;
+  const db = privateStore({
+    async head() { throw new BlobNotFoundError(); },
+    async put(name, value, options) {
+      assert.equal(options.allowOverwrite, false);
+      assert.equal(options.ifMatch, undefined);
+      created = true;
+    },
+  });
+  await update(db, "inbox.json", [], items => items.push("message"));
+  assert.ok(created);
+});
 const contact = {
   name: "Test visitor", email: "visitor@example.org", subject: "Speaking",
   message: "I would like to invite you to speak.", interest: "Speaking / Events",
